@@ -1,0 +1,766 @@
+{% load static %}
+
+<style>
+  /* Google Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+  /* Root Variables */
+  :root {
+    --primary-red: #dc2626;
+    --primary-blue: #1d4ed8;
+    --dark-bg: #0a0015;
+    --text-white: #ffffff;
+    --text-gray: #9ca3af;
+  }
+
+  /* Topbar Styles */
+  .topbar-container {
+    background: linear-gradient(135deg, #dc2626 0%, #be123c 50%, #1d4ed8 100%);
+    position: relative;
+    overflow: hidden;
+    z-index: 1050;
+  }
+
+  .topbar-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+
+  .topbar-brand {
+    font-family: "Cinzel", serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    animation: fadeInDown 0.8s ease;
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .topbar-info {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideInLeft 0.8s ease;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .topbar-info i {
+    font-size: 16px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  /* Main Navbar Styles */
+  .main-navbar {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, #dc2626, #1d4ed8) 1;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1040;
+  }
+
+  .main-navbar.scrolled {
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Logo Animation */
+  .navbar-brand {
+    position: relative;
+    transition: transform 0.3s ease;
+    animation: logoEntrance 1s ease;
+  }
+
+  @keyframes logoEntrance {
+    0% {
+      opacity: 0;
+      transform: scale(0.5) rotate(-180deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  .navbar-brand:hover {
+    transform: scale(1.05) rotate(2deg);
+  }
+
+  .navbar-brand img {
+    filter: drop-shadow(0 4px 8px rgba(220, 38, 38, 0.3));
+    transition: filter 0.3s ease;
+  }
+
+  .navbar-brand:hover img {
+    filter: drop-shadow(0 6px 12px rgba(220, 38, 38, 0.5));
+  }
+
+  /* Nav Links */
+  .navbar-nav {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .nav-link {
+    position: relative;
+    color: #1f2937 !important;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 8px 16px !important;
+    margin: 0 4px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+
+  .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #dc2626, #1d4ed8);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
+
+  .nav-link:hover::before,
+  .nav-link.click-class::before {
+    width: 80%;
+  }
+
+  .nav-link:hover {
+    color: #dc2626 !important;
+    transform: translateY(-2px);
+  }
+
+  .nav-link.click-class {
+    color: #dc2626 !important;
+    font-weight: 600;
+  }
+
+  /* Dropdown Menu */
+  .stylish-dropdown {
+    position: relative;
+  }
+
+  .stylish-dropdown::after {
+    transition: transform 0.3s ease;
+  }
+
+  /* Desktop hover effect - Key Fix Here */
+  @media (min-width: 992px) {
+    .dropdown:hover > .dropdown-menu {
+      display: block;
+      animation: dropdownSlide 0.3s ease;
+    }
+    
+    .dropdown:hover .stylish-dropdown::after {
+      transform: rotate(180deg);
+    }
+
+    /* Keep dropdown open when hovering over it */
+    .dropdown-menu:hover {
+      display: block;
+    }
+  }
+
+  .dropdown-menu {
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 12px 0;
+    margin-top: 0px; /* Reduced gap for better hover experience */
+    background: white;
+    backdrop-filter: blur(10px);
+    animation: dropdownSlide 0.3s ease;
+    overflow: hidden;
+  }
+
+  @keyframes dropdownSlide {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .dropdown-item {
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dropdown-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: linear-gradient(180deg, #dc2626, #1d4ed8);
+    transform: translateX(-4px);
+    transition: transform 0.3s ease;
+  }
+
+  .dropdown-item:hover::before {
+    transform: translateX(0);
+  }
+
+  .dropdown-item:hover {
+    background: linear-gradient(90deg, rgba(220, 38, 38, 0.1), transparent);
+    color: #dc2626;
+    padding-left: 32px;
+  }
+
+  /* Buttons */
+  .enquiry-btn {
+    background: linear-gradient(135deg, #dc2626 0%, #be123c 100%);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+    position: relative;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    border: none;
+    animation: slideInRight 1s ease;
+    display: inline-block;
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .enquiry-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .enquiry-btn:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .enquiry-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.5);
+    color: white;
+  }
+
+  .btn-reviewhead {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.3);
+    position: relative;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    animation: slideInRight 1s ease 0.2s both;
+  }
+
+  .btn-reviewhead::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .btn-reviewhead:hover::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .btn-reviewhead:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(29, 78, 216, 0.5);
+  }
+
+  /* Navbar Toggler */
+  .navbar-toggler {
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+  }
+
+  .navbar-toggler:focus {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.2);
+  }
+
+  .navbar-toggler:hover {
+    background: rgba(220, 38, 38, 0.1);
+    transform: rotate(90deg);
+  }
+
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(220, 38, 38, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+
+  /* Floating Shapes for Navbar */
+  .nav-shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  .nav-shape-1 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #dc2626, #be123c);
+    top: -150px;
+    right: -150px;
+    animation: float 15s infinite ease-in-out;
+  }
+
+  .nav-shape-2 {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    bottom: -100px;
+    left: -100px;
+    animation: float 20s infinite ease-in-out reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(20px, -20px) rotate(5deg); }
+    50% { transform: translate(-15px, 15px) rotate(-5deg); }
+    75% { transform: translate(15px, 20px) rotate(3deg); }
+  }
+
+  /* Sticky Scroll Effect */
+  .navbar-sticky-shadow {
+    animation: shadowPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes shadowPulse {
+    0%, 100% {
+      box-shadow: 0 4px 30px rgba(220, 38, 38, 0.1);
+    }
+    50% {
+      box-shadow: 0 8px 40px rgba(220, 38, 38, 0.2);
+    }
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 991px) {
+    .navbar-collapse {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 15px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      animation: mobileMenuSlide 0.3s ease;
+    }
+
+    @keyframes mobileMenuSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .nav-link {
+      padding: 12px 16px !important;
+      border-radius: 8px;
+      margin: 4px 0;
+    }
+
+    .nav-link:hover {
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.1), transparent);
+    }
+
+    .dropdown-menu {
+      box-shadow: none;
+      background: rgba(220, 38, 38, 0.05);
+      margin-left: 16px;
+      margin-top: 8px;
+      border-radius: 8px;
+      position: static !important;
+      transform: none !important;
+    }
+
+    /* Mobile dropdown toggle indicator */
+    .dropdown-toggle::after {
+      float: right;
+      margin-top: 6px;
+    }
+
+    /* Make dropdown work on mobile */
+    .dropdown-menu.show {
+      display: block;
+      animation: mobileDropdownSlide 0.3s ease;
+    }
+
+    @keyframes mobileDropdownSlide {
+      from {
+        opacity: 0;
+        max-height: 0;
+      }
+      to {
+        opacity: 1;
+        max-height: 500px;
+      }
+    }
+
+    .enquiry-btn,
+    .btn-reviewhead {
+      width: 100%;
+      margin: 8px 0;
+      text-align: center;
+    }
+
+    .topbar-brand {
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .topbar-info {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .navbar-brand img {
+      width: 60px;
+    }
+
+    .topbar-brand {
+      font-size: 10px;
+    }
+
+    .topbar-info {
+      font-size: 11px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+    }
+  }
+
+  /* Active State Indicator */
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: linear-gradient(135deg, #dc2626, #1d4ed8);
+    border-radius: 50%;
+    animation: activeDot 1.5s ease-in-out infinite;
+  }
+
+  @keyframes activeDot {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(220, 38, 38, 0);
+    }
+  }
+
+  /* Scroll Progress Bar */
+  .scroll-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #dc2626, #1d4ed8);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+</style>
+
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Topbar -->
+<div class="fixed-top">
+  <div class="topbar-container text-white py-2 small">
+    <div class="container d-flex justify-content-between align-items-center position-relative">
+      <!-- Left Side -->
+      <span class="topbar-info">
+        <i class="fab fa-whatsapp"></i> +917607696292
+      </span>
+
+      <!-- Center Text (Desktop Only) -->
+      <span class="topbar-brand position-absolute start-50 translate-middle-x d-none d-md-block">
+        Five Nine Consultancies PVT LTD
+      </span>
+
+      <!-- Right Side (Email - Desktop Only) -->
+      <span class="topbar-info d-none d-lg-block">
+        <i class="fas fa-envelope"></i> info@fivenine.com
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light main-navbar">
+    <!-- Floating Shapes -->
+    <div class="nav-shape nav-shape-1"></div>
+    <div class="nav-shape nav-shape-2"></div>
+    
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{% url 'index' %}">
+        <img src="/static/image/logo_final.png" alt="Logo" width="80" class="me-2">
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/index/' %}click-class{% endif %}" href="{% url 'index' %}">
+              Home
+            </a>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link {% if request.path == '/services/' %}click-class{% endif %} dropdown-toggle stylish-dropdown" 
+               href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Our Services
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="/studyvisa/"><i class="fas fa-graduation-cap me-2"></i>Study Visa</a></li>
+              <li><a class="dropdown-item" href="/touristvisa/"><i class="fas fa-plane me-2"></i>Tourist Visa</a></li>
+              <li><a class="dropdown-item" href="/airtickets/"><i class="fas fa-ticket-alt me-2"></i>Air Tickets</a></li>
+              <li><a class="dropdown-item" href="/loan/"><i class="fas fa-hand-holding-usd me-2"></i>Loan Assistance</a></li>
+            </ul>
+          </li>
+        
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/team/' %}click-class{% endif %}" href="{% url 'team' %}">
+              Team
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/testimonials/' %}click-class{% endif %}" href="{% url 'testimonials' %}">
+              Success Stories
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/aboutus/' %}click-class{% endif %}" href="{% url 'aboutus' %}">
+              About Us
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/blog/' %}click-class{% endif %}" href="{% url 'blog_three_columns' %}">
+              Blog
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.path == '/contact/' %}click-class{% endif %}" href="{% url 'contact' %}">
+              Contact
+            </a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3 flex-column flex-lg-row">
+          <a href="{% url 'quickenquiry' %}" class="enquiry-btn">
+            <i class="fas fa-bolt me-2"></i>Quick Enquiry
+          </a>
+          <button class="btn-reviewhead" data-bs-toggle="modal" data-bs-target="#reviewModal" onclick="openReviewModal()">
+            <i class="fas fa-star me-2"></i>Give Review
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Enhanced Scripts -->
+<script>
+  // Scroll Progress Bar
+  window.addEventListener('scroll', function() {
+    const scrollProgress = document.getElementById('scrollProgress');
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrollPercent = (scrollTop / scrollHeight) * 100;
+    scrollProgress.style.width = scrollPercent + '%';
+    
+    // Add shadow on scroll
+    const navbar = document.querySelector('.main-navbar');
+    if (scrollTop > 50) {
+      navbar.classList.add('scrolled', 'navbar-sticky-shadow');
+    } else {
+      navbar.classList.remove('scrolled', 'navbar-sticky-shadow');
+    }
+  });
+
+  // Mobile menu close on link click (except dropdown toggle)
+  document.querySelectorAll('.navbar-nav .nav-link:not(.dropdown-toggle)').forEach(link => {
+    link.addEventListener('click', function() {
+      const navbarCollapse = document.querySelector('.navbar-collapse');
+      if (navbarCollapse.classList.contains('show') && window.innerWidth < 992) {
+        const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+        if (bsCollapse) {
+          bsCollapse.hide();
+        }
+      }
+    });
+  });
+
+  // Close dropdown on mobile when clicking dropdown items
+  document.querySelectorAll('.dropdown-item').forEach(item => {
+    item.addEventListener('click', function() {
+      if (window.innerWidth < 992) {
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        if (navbarCollapse.classList.contains('show')) {
+          const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+          if (bsCollapse) {
+            bsCollapse.hide();
+          }
+        }
+      }
+    });
+  });
+
+  // Desktop hover for dropdown with proper event handling
+  if (window.innerWidth >= 992) {
+    document.querySelectorAll('.dropdown').forEach(dropdown => {
+      const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+      
+      // Show dropdown when hovering over parent
+      dropdown.addEventListener('mouseenter', function() {
+        if (dropdownMenu) {
+          dropdownMenu.classList.add('show');
+        }
+      });
+      
+      // Hide dropdown only when leaving both parent AND dropdown menu
+      dropdown.addEventListener('mouseleave', function(e) {
+        // Check if we're moving to the dropdown menu
+        const relatedTarget = e.relatedTarget;
+        if (dropdownMenu && !dropdownMenu.contains(relatedTarget)) {
+          dropdownMenu.classList.remove('show');
+        }
+      });
+
+      // Keep dropdown open when hovering over the menu itself
+      if (dropdownMenu) {
+        dropdownMenu.addEventListener('mouseenter', function() {
+          this.classList.add('show');
+        });
+
+        dropdownMenu.addEventListener('mouseleave', function(e) {
+          // Only close if we're not going back to the parent dropdown
+          const relatedTarget = e.relatedTarget;
+          if (!dropdown.contains(relatedTarget)) {
+            this.classList.remove('show');
+          }
+        });
+      }
+    });
+  }
+
+  // Handle window resize
+  window.addEventListener('resize', function() {
+    if (window.innerWidth >= 992) {
+      // Desktop: Enable hover
+      document.querySelectorAll('.dropdown-menu').forEach(menu => {
+        menu.style.position = 'absolute';
+      });
+    } else {
+      // Mobile: Enable click
+      document.querySelectorAll('.dropdown-menu').forEach(menu => {
+        menu.style.position = 'static';
+        menu.classList.remove('show'); // Close any open dropdowns when switching to mobile
+      });
+    }
+  });
+</script>

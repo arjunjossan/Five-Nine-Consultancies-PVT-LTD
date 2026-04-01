@@ -1,0 +1,1260 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary: #667eea;
+        --primary-dark: #5568d3;
+        --secondary: #764ba2;
+        --accent: #f093fb;
+        --dark: #1a202c;
+        --gray: #718096;
+        --light-gray: #e2e8f0;
+        --bg: #f7fafc;
+    }
+
+    body {
+        background: var(--bg);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Animated Background Shapes */
+    .background-shapes {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .shape {
+        position: absolute;
+        opacity: 0.1;
+        animation: float 20s infinite ease-in-out;
+    }
+
+    .shape-1 {
+        width: 300px;
+        height: 300px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        top: 10%;
+        left: -5%;
+        animation-delay: 0s;
+    }
+
+    .shape-2 {
+        width: 200px;
+        height: 200px;
+        background: linear-gradient(135deg, var(--accent), var(--primary));
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        top: 60%;
+        right: -3%;
+        animation-delay: 3s;
+    }
+
+    .shape-3 {
+        width: 250px;
+        height: 250px;
+        background: linear-gradient(135deg, var(--secondary), var(--accent));
+        border-radius: 50%;
+        bottom: 10%;
+        left: 10%;
+        animation-delay: 6s;
+    }
+
+    .shape-4 {
+        width: 180px;
+        height: 180px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%;
+        top: 40%;
+        right: 15%;
+        animation-delay: 9s;
+    }
+
+    .shape-5 {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, var(--accent), var(--secondary));
+        border-radius: 50%;
+        top: 80%;
+        right: 30%;
+        animation-delay: 12s;
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translate(0, 0) rotate(0deg) scale(1);
+        }
+        25% {
+            transform: translate(30px, -50px) rotate(90deg) scale(1.1);
+        }
+        50% {
+            transform: translate(-20px, -100px) rotate(180deg) scale(0.9);
+        }
+        75% {
+            transform: translate(-50px, -50px) rotate(270deg) scale(1.05);
+        }
+    }
+
+    /* Ensure content is above shapes */
+    .reviews-header,
+    .stats-bar,
+    .reviews-container {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Header Section with Animated Shapes */
+    .reviews-header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        padding: 4rem 0 3rem;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Animated Shapes in Header */
+    .reviews-header::before {
+        content: '';
+        position: absolute;
+        top: -30%;
+        right: -5%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: headerFloat1 8s infinite ease-in-out;
+    }
+
+    .reviews-header::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -5%;
+        width: 350px;
+        height: 350px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        animation: headerFloat2 10s infinite ease-in-out;
+    }
+
+    /* Additional animated shapes in header */
+    .header-shape {
+        position: absolute;
+        border-radius: 50%;
+        animation: headerFloat3 12s infinite ease-in-out;
+    }
+
+    .header-shape-1 {
+        width: 150px;
+        height: 150px;
+        background: rgba(240, 147, 251, 0.15);
+        top: 20%;
+        left: 10%;
+        animation-delay: 2s;
+    }
+
+    .header-shape-2 {
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.12);
+        top: 50%;
+        right: 20%;
+        border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%;
+        animation-delay: 4s;
+    }
+
+    .header-shape-3 {
+        width: 120px;
+        height: 120px;
+        background: rgba(240, 147, 251, 0.1);
+        bottom: 20%;
+        right: 10%;
+        animation-delay: 6s;
+    }
+
+    @keyframes headerFloat1 {
+        0%, 100% {
+            transform: translate(0, 0) scale(1);
+        }
+        50% {
+            transform: translate(-20px, 30px) scale(1.1);
+        }
+    }
+
+    @keyframes headerFloat2 {
+        0%, 100% {
+            transform: translate(0, 0) rotate(0deg);
+        }
+        50% {
+            transform: translate(30px, -20px) rotate(180deg);
+        }
+    }
+
+    @keyframes headerFloat3 {
+        0%, 100% {
+            transform: translate(0, 0) scale(1) rotate(0deg);
+        }
+        33% {
+            transform: translate(20px, -30px) scale(1.05) rotate(120deg);
+        }
+        66% {
+            transform: translate(-30px, 20px) scale(0.95) rotate(240deg);
+        }
+    }
+
+    .reviews-header h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 0.75rem;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        animation: fadeInDown 0.8s ease;
+    }
+
+    .reviews-header p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+        background: white;
+        padding: 2rem;
+        margin: -2.5rem auto 2.5rem;
+        max-width: 1200px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        position: relative;
+        z-index: 10;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+        animation: slideUp 0.8s ease;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+        position: relative;
+    }
+
+    .stat-item::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 20%;
+        height: 60%;
+        width: 1px;
+        background: linear-gradient(to bottom, transparent, var(--light-gray), transparent);
+    }
+
+    .stat-item:last-child::after {
+        display: none;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: var(--gray);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Main Container */
+    .reviews-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 2rem;
+    }
+
+    /* Sidebar Filters - REDUCED HEIGHT */
+    .filter-sidebar {
+        background: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+        border: 1px solid rgba(102, 126, 234, 0.1);
+        backdrop-filter: blur(10px);
+    }
+
+    .filter-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .filter-section:last-of-type {
+        margin-bottom: 0;
+    }
+
+    .filter-section h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .filter-section h3 i {
+        color: var(--primary);
+        font-size: 1rem;
+    }
+
+    /* Star Filter - COMPACT */
+    .star-filter {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .star-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem;
+        border: 2px solid var(--light-gray);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: white;
+    }
+
+    .star-option:hover {
+        border-color: var(--primary);
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    .star-option.active {
+        border-color: var(--primary);
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+    }
+
+    .star-option input[type="checkbox"] {
+        display: none;
+    }
+
+    .star-display {
+        display: flex;
+        gap: 0.25rem;
+    }
+
+    .star-display i {
+        color: #fbbf24;
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+    }
+
+    .star-option:hover .star-display i {
+        transform: scale(1.1);
+    }
+
+    .review-count {
+        font-size: 0.85rem;
+        color: var(--gray);
+        font-weight: 600;
+    }
+
+    /* Sort Dropdown - COMPACT */
+    .sort-select {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid var(--light-gray);
+        border-radius: 10px;
+        font-size: 0.95rem;
+        color: var(--dark);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+        font-weight: 500;
+    }
+
+    .sort-select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .sort-select:hover {
+        border-color: var(--primary);
+    }
+
+    /* Search Box - COMPACT */
+    .search-box {
+        position: relative;
+        margin-bottom: 0;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 0.75rem 0.75rem 0.75rem 2.75rem;
+        border: 2px solid var(--light-gray);
+        border-radius: 10px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+
+    .search-box input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+        font-size: 1rem;
+    }
+
+    /* Clear Filters Button - COMPACT */
+    .clear-filters {
+        width: 100%;
+        padding: 0.75rem;
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1.5rem;
+        font-size: 0.95rem;
+        box-shadow: 0 5px 20px rgba(239, 68, 68, 0.3);
+    }
+
+    .clear-filters:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+    }
+
+    .clear-filters:active {
+        transform: translateY(-1px);
+    }
+
+    /* Reviews Grid */
+    .reviews-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .reviews-header-bar {
+        background: white;
+        padding: 1.5rem 2rem;
+        border-radius: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .results-count {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--dark);
+    }
+
+    .results-count span {
+        color: var(--primary);
+        font-size: 1.3rem;
+    }
+
+    .write-review-btn {
+        padding: 0.85rem 1.75rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        font-size: 0.95rem;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .write-review-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+
+    .write-review-btn:active {
+        transform: translateY(-1px);
+    }
+
+    /* Review Cards - 3 PER ROW */
+    .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .review-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .review-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: 0;
+    }
+
+    .review-card::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.1), transparent);
+        border-radius: 50%;
+        transition: all 0.6s ease;
+    }
+
+    .review-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+        border-color: var(--primary);
+    }
+
+    .review-card:hover::before {
+        opacity: 1;
+    }
+
+    .review-card:hover::after {
+        top: -20%;
+        right: -20%;
+        width: 250px;
+        height: 250px;
+    }
+
+    .review-card > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .review-card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .review-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid white;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+    }
+
+    .review-card:hover .review-avatar {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .review-avatar-placeholder {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 800;
+        border: 3px solid white;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        transition: transform 0.3s ease;
+    }
+
+    .review-card:hover .review-avatar-placeholder {
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+    .review-author-info {
+        flex: 1;
+    }
+
+    .review-author-name {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 0.25rem;
+        letter-spacing: -0.3px;
+    }
+
+    .review-date {
+        font-size: 0.85rem;
+        color: var(--gray);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .review-date::before {
+        content: '📅';
+        font-size: 0.8rem;
+    }
+
+    .review-rating {
+        display: flex;
+        gap: 0.3rem;
+        margin-bottom: 1.25rem;
+        padding: 0.65rem;
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.1));
+        border-radius: 10px;
+        width: fit-content;
+    }
+
+    .review-rating i {
+        color: #fbbf24;
+        font-size: 1rem;
+        transition: transform 0.2s ease;
+        filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.3));
+    }
+
+    .review-card:hover .review-rating i {
+        transform: scale(1.15);
+    }
+
+    .review-rating i:nth-child(1) { animation: starPop 0.5s ease 0.1s; }
+    .review-rating i:nth-child(2) { animation: starPop 0.5s ease 0.2s; }
+    .review-rating i:nth-child(3) { animation: starPop 0.5s ease 0.3s; }
+    .review-rating i:nth-child(4) { animation: starPop 0.5s ease 0.4s; }
+    .review-rating i:nth-child(5) { animation: starPop 0.5s ease 0.5s; }
+
+    @keyframes starPop {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+    }
+
+    .review-text {
+        color: #4a5568;
+        line-height: 1.75;
+        font-size: 0.95rem;
+        margin-top: 0.75rem;
+        position: relative;
+        padding: 1.25rem;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 10px;
+        border-left: 4px solid var(--primary);
+        font-weight: 500;
+        flex-grow: 1;
+    }
+
+    .review-text::before {
+        content: '"';
+        font-size: 3rem;
+        position: absolute;
+        top: -8px;
+        left: 8px;
+        color: var(--primary);
+        opacity: 0.2;
+        font-family: Georgia, serif;
+    }
+
+    .review-helpful {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 2px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .helpful-btn {
+        padding: 0.65rem 1.25rem;
+        border: 2px solid var(--light-gray);
+        background: white;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.9rem;
+        color: var(--gray);
+        font-weight: 600;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .helpful-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+    }
+
+    .helpful-btn.active {
+        border-color: var(--primary);
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+        color: var(--primary);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.25);
+    }
+
+    .helpful-btn i {
+        transition: transform 0.3s ease;
+    }
+
+    .helpful-btn.active i {
+        transform: scale(1.3);
+    }
+
+    /* No Results */
+    .no-results {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+        border-radius: 20px;
+        border: 2px dashed var(--light-gray);
+        grid-column: 1 / -1;
+    }
+
+    .no-results i {
+        font-size: 4rem;
+        color: var(--light-gray);
+        margin-bottom: 1.25rem;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .no-results h3 {
+        font-size: 1.5rem;
+        color: var(--dark);
+        margin-bottom: 0.65rem;
+        font-weight: 800;
+    }
+
+    .no-results p {
+        color: var(--gray);
+        font-size: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+        .reviews-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .reviews-container {
+            grid-template-columns: 1fr;
+        }
+
+        .filter-sidebar {
+            position: static;
+        }
+
+        .reviews-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .reviews-header h1 {
+            font-size: 2.5rem;
+        }
+
+        .stats-bar {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: -2rem 1rem 2rem;
+            padding: 2rem 1.5rem;
+        }
+
+        .stat-item::after {
+            display: none;
+        }
+
+        .reviews-header-bar {
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .review-card {
+            padding: 1.75rem;
+        }
+
+        .reviews-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- Animated Background Shapes -->
+<div class="background-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+</div>
+
+<br><br><br><br><br><br>
+
+<!-- Reviews Header with Animated Shapes -->
+<div class="reviews-header">
+    <div class="header-shape header-shape-1"></div>
+    <div class="header-shape header-shape-2"></div>
+    <div class="header-shape header-shape-3"></div>
+    <h1><i class="fas fa-star"></i> Customer Reviews</h1>
+    <p>Real feedback from our valued customers</p>
+</div>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-number" id="totalReviews">{{ reviewData|length }}</div>
+        <div class="stat-label">Total Reviews</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">4.8</div>
+        <div class="stat-label">Average Rating</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">96%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">{{ reviewData|length }}+</div>
+        <div class="stat-label">Happy Customers</div>
+    </div>
+</div>
+
+<!-- Main Container -->
+<div class="reviews-container">
+    <!-- Filter Sidebar -->
+    <aside class="filter-sidebar">
+        <div class="filter-section">
+            <h3><i class="fas fa-search"></i> Search</h3>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search reviews...">
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h3><i class="fas fa-star"></i> Rating</h3>
+            <div class="star-filter" id="starFilter">
+                <label class="star-option" data-rating="5">
+                    <input type="checkbox" value="5">
+                    <div class="star-display">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="review-count" id="count-5">(0)</span>
+                </label>
+                <label class="star-option" data-rating="4">
+                    <input type="checkbox" value="4">
+                    <div class="star-display">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="review-count" id="count-4">(0)</span>
+                </label>
+                <label class="star-option" data-rating="3">
+                    <input type="checkbox" value="3">
+                    <div class="star-display">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="review-count" id="count-3">(0)</span>
+                </label>
+                <label class="star-option" data-rating="2">
+                    <input type="checkbox" value="2">
+                    <div class="star-display">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="review-count" id="count-2">(0)</span>
+                </label>
+                <label class="star-option" data-rating="1">
+                    <input type="checkbox" value="1">
+                    <div class="star-display">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="review-count" id="count-1">(0)</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h3><i class="fas fa-sort"></i> Sort By</h3>
+            <select class="sort-select" id="sortSelect">
+                <option value="recent">Most Recent</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Name (A-Z)</option>
+            </select>
+        </div>
+
+        <button class="clear-filters" id="clearFilters">
+            <i class="fas fa-times"></i> Clear All Filters
+        </button>
+    </aside>
+
+    <!-- Reviews Content -->
+    <div class="reviews-content">
+        <div class="reviews-header-bar">
+            <div class="results-count">
+                Showing <span id="showingCount">{{ reviewData|length }}</span> reviews
+            </div>
+            {% comment %} <a href="" class="write-review-btn" onclick="openReviewModal()">
+                <i class="fas fa-pen"></i> Write a Review
+            </a> {% endcomment %}
+            <button class="write-review-btn" data-bs-toggle="modal" data-bs-target="#reviewModal" onclick="openReviewModal()">
+            Write a Review
+          </button>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid">
+            {% for r in reviewData %}
+            <div class="review-card" data-name="{{ r.r_name }}" data-rating="5" data-date="{{ r.created_at|date:'Y-m-d' }}" data-text="{{ r.r_review|lower }}">
+                <div class="review-card-header">
+                    {% if r.r_image %}
+                    <img src="{{ r.r_image.url }}" alt="{{ r.r_name }}" class="review-avatar">
+                    {% else %}
+                    <div class="review-avatar-placeholder">{{ r.r_name|slice:":1"|upper }}</div>
+                    {% endif %}
+                    <div class="review-author-info">
+                        <div class="review-author-name">{{ r.r_name }}</div>
+                        <div class="review-date">{{ r.created_at|date:"M d, Y" }}</div>
+                    </div>
+                </div>
+                <div class="review-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">{{ r.r_review }}</p>
+                <div class="review-helpful">
+                    <button class="helpful-btn" onclick="markHelpful(this)">
+                        <i class="far fa-thumbs-up"></i>
+                        Helpful (0)
+                    </button>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-results">
+                <i class="fas fa-inbox"></i>
+                <h3>No reviews yet</h3>
+                <p>Be the first to write a review!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+
+    
+
+
+
+
+
+
+const allReviewCards = document.querySelectorAll('.review-card');
+
+// LocalStorage key for helpful counts
+const HELPFUL_STORAGE_KEY = 'review_helpful_data';
+const HELPFUL_CLICKED_KEY = 'review_helpful_clicked';
+
+// Load helpful data from localStorage
+function loadHelpfulData() {
+    const storedData = localStorage.getItem(HELPFUL_STORAGE_KEY);
+    const clickedData = localStorage.getItem(HELPFUL_CLICKED_KEY);
+    
+    return {
+        counts: storedData ? JSON.parse(storedData) : {},
+        clicked: clickedData ? JSON.parse(clickedData) : {}
+    };
+}
+
+// Save helpful data to localStorage
+function saveHelpfulData(counts, clicked) {
+    localStorage.setItem(HELPFUL_STORAGE_KEY, JSON.stringify(counts));
+    localStorage.setItem(HELPFUL_CLICKED_KEY, JSON.stringify(clicked));
+}
+
+// Initialize helpful counts and buttons on page load
+function initializeHelpfulCounts() {
+    const { counts, clicked } = loadHelpfulData();
+    
+    allReviewCards.forEach((card, index) => {
+        const reviewId = `review_${index}`;
+        const helpfulBtn = card.querySelector('.helpful-btn');
+        
+        // Set the count from localStorage or default to 0
+        const count = counts[reviewId] || 0;
+        helpfulBtn.innerHTML = `<i class="far fa-thumbs-up"></i> Helpful (${count})`;
+        
+        // If user has already clicked, mark as active and disable
+        if (clicked[reviewId]) {
+            helpfulBtn.classList.add('active');
+            helpfulBtn.style.cursor = 'not-allowed';
+            helpfulBtn.style.opacity = '0.7';
+        }
+        
+        // Store review ID as data attribute
+        helpfulBtn.setAttribute('data-review-id', reviewId);
+    });
+}
+
+function calculateRatingCounts() {
+    const counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0};
+    
+    allReviewCards.forEach(card => {
+        const rating = parseInt(card.getAttribute('data-rating'));
+        if (counts[rating] !== undefined) {
+            counts[rating]++;
+        }
+    });
+    
+    for (let i = 1; i <= 5; i++) {
+        const countElement = document.getElementById(`count-${i}`);
+        if (countElement) {
+            countElement.textContent = `(${counts[i]})`;
+        }
+    }
+}
+
+function filterReviews() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const checkedRatings = Array.from(document.querySelectorAll('#starFilter input:checked'))
+        .map(input => parseInt(input.value));
+    
+    let visibleCount = 0;
+    
+    allReviewCards.forEach(card => {
+        const cardName = card.getAttribute('data-name').toLowerCase();
+        const cardText = card.getAttribute('data-text');
+        const cardRating = parseInt(card.getAttribute('data-rating'));
+        
+        const searchMatch = !searchTerm || 
+            cardName.includes(searchTerm) || 
+            cardText.includes(searchTerm);
+        
+        const ratingMatch = checkedRatings.length === 0 || 
+            checkedRatings.includes(cardRating);
+        
+        if (searchMatch && ratingMatch) {
+            card.style.display = 'flex';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    
+    document.getElementById('showingCount').textContent = visibleCount;
+    
+    const reviewsGrid = document.getElementById('reviewsGrid');
+    const noResultsExisting = reviewsGrid.querySelector('.no-results');
+    
+    if (visibleCount === 0 && allReviewCards.length > 0) {
+        if (!noResultsExisting) {
+            const noResults = document.createElement('div');
+            noResults.className = 'no-results';
+            noResults.innerHTML = `
+                <i class="fas fa-search"></i>
+                <h3>No reviews found</h3>
+                <p>Try adjusting your filters or search criteria</p>
+            `;
+            reviewsGrid.appendChild(noResults);
+        }
+    } else if (noResultsExisting && visibleCount > 0) {
+        noResultsExisting.remove();
+    }
+}
+
+function sortReviews() {
+    const sortValue = document.getElementById('sortSelect').value;
+    const reviewsGrid = document.getElementById('reviewsGrid');
+    const reviewsArray = Array.from(allReviewCards);
+    
+    reviewsArray.sort((a, b) => {
+        switch(sortValue) {
+            case 'recent':
+                return new Date(b.getAttribute('data-date')) - new Date(a.getAttribute('data-date'));
+            case 'oldest':
+                return new Date(a.getAttribute('data-date')) - new Date(b.getAttribute('data-date'));
+            case 'name':
+                return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+            default:
+                return 0;
+        }
+    });
+    
+    reviewsArray.forEach(card => {
+        reviewsGrid.appendChild(card);
+    });
+}
+
+function markHelpful(button) {
+    const reviewId = button.getAttribute('data-review-id');
+    const { counts, clicked } = loadHelpfulData();
+    
+    // Check if user already clicked this review
+    if (clicked[reviewId]) {
+        // Optional: Show a message that they already voted
+        return;
+    }
+    
+    // Increment count
+    counts[reviewId] = (counts[reviewId] || 0) + 1;
+    clicked[reviewId] = true;
+    
+    // Save to localStorage
+    saveHelpfulData(counts, clicked);
+    
+    // Update UI
+    button.classList.add('active');
+    button.innerHTML = `<i class="far fa-thumbs-up"></i> Helpful (${counts[reviewId]})`;
+    button.style.cursor = 'not-allowed';
+    button.style.opacity = '0.7';
+}
+
+function clearAllFilters() {
+    document.querySelectorAll('#starFilter input').forEach(input => {
+        input.checked = false;
+        input.closest('.star-option').classList.remove('active');
+    });
+    document.getElementById('searchInput').value = '';
+    document.getElementById('sortSelect').value = 'recent';
+    filterReviews();
+    sortReviews();
+}
+
+document.querySelectorAll('.star-option').forEach(option => {
+    option.addEventListener('click', function(e) {
+        if (e.target.tagName !== 'INPUT') {
+            const checkbox = this.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+            this.classList.toggle('active', checkbox.checked);
+            filterReviews();
+        }
+    });
+});
+
+document.getElementById('searchInput').addEventListener('input', filterReviews);
+document.getElementById('sortSelect').addEventListener('change', sortReviews);
+document.getElementById('clearFilters').addEventListener('click', clearAllFilters);
+
+// Initialize everything on page load
+calculateRatingCounts();
+initializeHelpfulCounts();
+</script>
+
+{% endblock %}

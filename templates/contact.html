@@ -1,0 +1,1103 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Playfair Display', serif;
+    }
+
+    /* ==================== ANIMATIONS ==================== */
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(20px);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .animate-slide-in-up {
+        animation: slideInUp 0.6s ease-out;
+    }
+
+    .animate-slide-in-down {
+        animation: slideInDown 0.6s ease-out;
+    }
+
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .animate-scale-in {
+        animation: scaleIn 0.6s ease-out;
+    }
+
+    .animate-bounce-slow {
+        animation: bounce 2s infinite;
+    }
+
+    /* ==================== GRADIENT BACKGROUNDS ==================== */
+    .gradient-primary {
+        background: linear-gradient(135deg, #1e40af 0%, #0f172a 100%);
+    }
+
+    .gradient-secondary {
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    }
+
+    .gradient-success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .gradient-light {
+        background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+    }
+
+    /* ==================== CUSTOM SHADOWS ==================== */
+    .shadow-custom {
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .shadow-custom-lg {
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    /* ==================== CARDS ==================== */
+    .card-hover {
+        transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn-primary {
+        background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+        transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(30, 64, 175, 0.4);
+    }
+
+    .btn-secondary {
+        border: 2px solid white;
+        transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .btn-secondary:hover {
+        background: white;
+        color: #1e40af;
+        transform: translateY(-3px);
+    }
+
+    /* ==================== FORM STYLES ==================== */
+    .form-input, .form-textarea, .form-select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+        outline: none;
+        border-color: #1e40af;
+        box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .form-textarea {
+        resize: vertical;
+        min-height: 140px;
+    }
+
+    .form-label {
+        display: block;
+        color: #0f172a;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .error-message {
+        color: #dc2626;
+        font-size: 0.85rem;
+        margin-top: 4px;
+    }
+
+    .success-message {
+        background: #f0fdf4;
+        border: 1px solid #86efac;
+        color: #15803d;
+        padding: 16px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+
+    /* ==================== ICON BOX ==================== */
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        color: #1e40af;
+        font-size: 1.5rem;
+    }
+
+    /* ==================== STAT CARDS ==================== */
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), transparent);
+        border-radius: 0 0 0 100%;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+        border-color: #1e40af;
+    }
+
+    .stat-number {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #1e40af, #dc2626);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* ==================== SERVICE CARDS ==================== */
+    .service-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        border-left: 4px solid #1e40af;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(30, 64, 175, 0.05), transparent);
+        border-radius: 50%;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+        border-left-color: #dc2626;
+    }
+
+    .service-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        margin-bottom: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .service-card:hover .service-icon {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        transform: rotate(10deg) scale(1.1);
+    }
+
+    /* ==================== TESTIMONIAL CARDS ==================== */
+    .testimonial-card {
+        background: white;
+        border-radius: 12px;
+        padding: 28px;
+        position: relative;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        border-top: 4px solid #1e40af;
+    }
+
+    .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: -10px;
+        left: 16px;
+        font-size: 3rem;
+        color: #1e40af;
+        opacity: 0.2;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    .testimonial-stars {
+        color: #f59e0b;
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+
+    .testimonial-text {
+        color: #64748b;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 16px;
+        font-style: italic;
+    }
+
+    .testimonial-author {
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 0.9rem;
+    }
+
+    .testimonial-role {
+        color: #64748b;
+        font-size: 0.8rem;
+    }
+
+    /* ==================== CTA SECTION ==================== */
+    .cta-section {
+        background: linear-gradient(135deg, #1e40af 0%, #0f172a 100%);
+        border-radius: 16px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .cta-section::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -15%;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite reverse;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 10;
+    }
+
+    /* ==================== STEP CARDS ==================== */
+    .step-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+    }
+
+    .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1e40af, #1e3a8a);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+
+    .step-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(30, 64, 175, 0.15);
+        border-color: #1e40af;
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero-section {
+        background: linear-gradient(135deg, #1e40af 0%, #0f172a 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -15%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite reverse;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+    }
+
+    /* ==================== CONTACT FORM SECTION ==================== */
+    .contact-form-section {
+        background: white;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+        position: relative;
+        overflow: hidden;
+        margin: 60px 0;
+    }
+
+    .contact-form-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(30, 64, 175, 0.05), transparent);
+        border-radius: 50%;
+        animation: float 20s linear infinite;
+    }
+
+    .form-content {
+        position: relative;
+        z-index: 10;
+    }
+
+    .form-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 12px;
+    }
+
+    .form-subtitle {
+        color: #64748b;
+        font-size: 1rem;
+        margin-bottom: 32px;
+    }
+
+    .quick-info-box {
+        background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+        border-left: 4px solid #f59e0b;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 28px;
+    }
+
+    .quick-info-box h4 {
+        color: #0f172a;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .quick-info-box p {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+        .stat-number {
+            font-size: 2rem;
+        }
+
+        .service-card {
+            margin-bottom: 12px;
+        }
+
+        .testimonial-card {
+            padding: 20px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr !important;
+        }
+
+        .contact-form-section {
+            padding: 24px;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+        }
+    }
+
+    /* ==================== UTILITY ==================== */
+    .relative {
+        position: relative;
+    }
+
+    .overflow-hidden {
+        overflow: hidden;
+    }
+
+    .group:hover .group-hover\:scale-105 {
+        transform: scale(1.05);
+    }
+
+    .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+</style>
+
+<br>
+
+<!-- Hero Section -->
+<section class="hero-section text-white py-20 md:py-32">
+    <div class="container mx-auto px-6 lg:px-20">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Side -->
+            <div class="hero-content animate-slide-in-up">
+                <span class="inline-block bg-white bg-opacity-15 backdrop-blur text-white px-4 py-2 rounded-full text-xs font-semibold tracking-wider mb-6 border border-white border-opacity-20">
+                    🌍 TRUSTED IMMIGRATION PARTNER
+                </span>
+                
+                <h1 class="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    Your Path to <span class="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">Global Success</span>
+                </h1>
+                
+                <p class="text-lg lg:text-xl text-gray-100 opacity-90 mb-8 leading-relaxed">
+                    We guide individuals and families through every step of the immigration journey — clear advice, personalised plans, and proven results.
+                </p>
+
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">✓</span>
+                        <div>
+                            <p class="font-semibold">Personalised Assessment</p>
+                            <p class="text-sm text-gray-100 opacity-80">Clear understanding of your eligibility and next steps</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">✓</span>
+                        <div>
+                            <p class="font-semibold">Expert Guidance</p>
+                            <p class="text-sm text-gray-100 opacity-80">Document preparation and application support</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">✓</span>
+                        <div>
+                            <p class="font-semibold">Ongoing Support</p>
+                            <p class="text-sm text-gray-100 opacity-80">Regular updates and post-decision assistance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact-form" class="btn-primary text-white font-semibold px-8 py-4 rounded-lg inline-block text-center relative z-10">
+                        🗓️ Schedule Consultation
+                    </a>
+                    <a href="#services" class="btn-secondary text-white font-semibold px-8 py-4 rounded-lg inline-block text-center">
+                        Explore Services
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="animate-slide-in-down">
+                <div class="relative group">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur opacity-30 group-hover:opacity-100 transition duration-1000"></div>
+                    <div class="relative bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl overflow-hidden shadow-custom-lg">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=60" 
+                             alt="Global Immigration Support" 
+                             class="w-full h-96 object-cover group-hover:scale-105 transition duration-500"
+                             loading="lazy"
+                             onerror="this.src='https://via.placeholder.com/600x400?text=Immigration+Support'">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <div class="bg-white rounded-lg p-4 shadow-custom">
+                        <p class="text-2xl font-bold text-blue-600">🔒</p>
+                        <p class="text-xs font-semibold text-gray-800 mt-2">Secure & Private</p>
+                        <p class="text-xs text-gray-600 mt-1">Your data is protected</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4 shadow-custom">
+                        <p class="text-2xl font-bold text-blue-600">⚡</p>
+                        <p class="text-xs font-semibold text-gray-800 mt-2">Fast Processing</p>
+                        <p class="text-xs text-gray-600 mt-1">Quick turnaround times</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section id="contact-form" class="py-20">
+    <div class="container mx-auto px-6 lg:px-20">
+        <div class="contact-form-section animate-slide-in-up">
+            <div class="form-content">
+                <h2 class="form-title">Get in Touch With Us</h2>
+                <p class="form-subtitle">Fill out the form below and our immigration experts will review your case and respond within 24 hours.</p>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="success-message">
+                            ✓ {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" action="{% url 'savecontact' %}" id="contactForm" class="space-y-6">
+                    {% csrf_token %}
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_name" class="form-label">Full Name <span class="text-red-600">*</span></label>
+                            <input type="text" 
+                                   id="id_name" 
+                                   name="name" 
+                                   class="form-input {% if form.name.errors %}border-red-600{% endif %}"
+                                   placeholder="John Doe"
+                                   value="{{ form.name.value|default:'' }}"
+                                   required>
+                            {% if form.name.errors %}
+                                <span class="error-message">{{ form.name.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="id_email" class="form-label">Email Address <span class="text-red-600">*</span></label>
+                            <input type="email" 
+                                   id="id_email" 
+                                   name="email" 
+                                   class="form-input {% if form.email.errors %}border-red-600{% endif %}"
+                                   placeholder="your.email@example.com"
+                                   value="{{ form.email.value|default:'' }}"
+                                   required>
+                            {% if form.email.errors %}
+                                <span class="error-message">{{ form.email.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="id_contact" class="form-label">Phone Number <span class="text-red-600">*</span></label>
+                            <input type="tel" 
+                                   id="id_contact" 
+                                   name="contact" 
+                                   class="form-input {% if form.contact.errors %}border-red-600{% endif %}"
+                                   placeholder="+1 (555) 123-4567"
+                                   value="{{ form.contact.value|default:'' }}"
+                                   required>
+                            {% if form.contact.errors %}
+                                <span class="error-message">{{ form.contact.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="id_visa_type" class="form-label">Visa Type <span class="text-red-600">*</span></label>
+                            <select id="id_visa_type" 
+                                    name="visa_type" 
+                                    class="form-select {% if form.visa_type.errors %}border-red-600{% endif %}"
+                                    required>
+                                <option value="">-- Select Visa Type --</option>
+                                <option value="Student" {% if form.visa_type.value == "Student" %}selected{% endif %}>🎓 Student Visa</option>
+                                <option value="Work" {% if form.visa_type.value == "Work" %}selected{% endif %}>💼 Work Visa</option>
+                                <option value="Family" {% if form.visa_type.value == "Family" %}selected{% endif %}>👨‍👩‍👧 Family Visa</option>
+                                <option value="Business" {% if form.visa_type.value == "Business" %}selected{% endif %}>📊 Business Visa</option>
+                                <option value="Temporary" {% if form.visa_type.value == "Temporary" %}selected{% endif %}>⏱️ Temporary Visa</option>
+                                <option value="Other" {% if form.visa_type.value == "Other" %}selected{% endif %}>📋 Other</option>
+                            </select>
+                            {% if form.visa_type.errors %}
+                                <span class="error-message">{{ form.visa_type.errors.0 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_message" class="form-label">Message <span class="text-red-600">*</span></label>
+                        <textarea id="id_message" 
+                                  name="message" 
+                                  class="form-textarea {% if form.message.errors %}border-red-600{% endif %}"
+                                  placeholder="Please describe your inquiry in detail..."
+                                  required>{{ form.message.value|default:'' }}</textarea>
+                        {% if form.message.errors %}
+                            <span class="error-message">{{ form.message.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn-primary text-white font-semibold px-8 py-4 rounded-lg w-full text-lg relative overflow-hidden">
+                        <span id="submitText">📧 Send Message</span>
+                        <span id="submitSpinner" style="display: none;"><span class="spinner"></span> Sending...</span>
+                    </button>
+
+                    <div class="quick-info-box">
+                        <h4>⚡ Quick Response</h4>
+                        <p>We typically respond to all inquiries within 24 business hours. For urgent matters, please call us directly at <strong>+1 (212) 262-3200</strong></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Stats Section -->
+<section class="py-20 bg-gradient-light">
+    <div class="container mx-auto px-6 lg:px-20">
+        <h2 class="text-center text-3xl lg:text-4xl font-bold mb-4 text-gray-900">Trusted By Thousands</h2>
+        <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Our track record speaks for itself. Join thousands of satisfied clients who successfully navigated their immigration journey.</p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="stat-card animate-scale-in card-hover" style="animation-delay: 0.1s;">
+                <p class="stat-number">1000+</p>
+                <p class="text-gray-600 font-semibold mt-2">Clients Helped</p>
+                <p class="text-sm text-gray-500 mt-1">Success stories worldwide</p>
+            </div>
+
+            <div class="stat-card animate-scale-in card-hover" style="animation-delay: 0.2s;">
+                <p class="stat-number">98%</p>
+                <p class="text-gray-600 font-semibold mt-2">Success Rate</p>
+                <p class="text-sm text-gray-500 mt-1">Highest approval rate</p>
+            </div>
+
+            <div class="stat-card animate-scale-in card-hover" style="animation-delay: 0.3s;">
+                <p class="stat-number">10+</p>
+                <p class="text-gray-600 font-semibold mt-2">Years Experience</p>
+                <p class="text-sm text-gray-500 mt-1">Proven expertise</p>
+            </div>
+
+            <div class="stat-card animate-scale-in card-hover" style="animation-delay: 0.4s;">
+                <p class="stat-number">📋</p>
+                <p class="text-gray-600 font-semibold mt-2">Accredited</p>
+                <p class="text-sm text-gray-500 mt-1">Regulated & compliant</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Mission Section -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6 lg:px-20">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">OUR MISSION</span>
+            <h2 class="text-4xl font-bold mb-6 text-gray-900">Making Immigration Clear & Fair</h2>
+            <p class="text-xl text-gray-600 leading-relaxed mb-8">
+                To make immigration straightforward and fair. We combine up-to-date legal knowledge with compassionate service to help you achieve your goals — whether it's studying, working, reuniting with family, or becoming a citizen.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <div class="text-center">
+                    <div class="icon-box mx-auto mb-4 text-3xl">🎯</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Goal-Oriented</h3>
+                    <p class="text-gray-600">Your success is our mission. We work tirelessly to achieve your immigration objectives.</p>
+                </div>
+                <div class="text-center">
+                    <div class="icon-box mx-auto mb-4 text-3xl">💼</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Professional</h3>
+                    <p class="text-gray-600">Expertise in immigration law and processes across multiple countries and visa types.</p>
+                </div>
+                <div class="text-center">
+                    <div class="icon-box mx-auto mb-4 text-3xl">🤝</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Compassionate</h3>
+                    <p class="text-gray-600">We understand the importance of immigration and provide caring, supportive service.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6 lg:px-20">
+        <div class="text-center mb-12">
+            <span class="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">WHAT WE OFFER</span>
+            <h2 class="text-4xl font-bold mb-6 text-gray-900">Immigration Services</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">Comprehensive solutions for all your visa and immigration needs</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="service-card animate-slide-in-up" style="animation-delay: 0.1s;">
+                <div class="service-icon">🎓</div>
+                <h4 class="text-xl font-bold text-gray-900 mb-3">Student Visas</h4>
+                <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                    Course selection advice, application support, and compliance guidance for international students.
+                </p>
+                <a href="#contact-form" class="text-blue-600 font-semibold text-sm hover:text-blue-700">Learn More →</a>
+            </div>
+
+            <div class="service-card animate-slide-in-up" style="animation-delay: 0.2s;">
+                <div class="service-icon">💼</div>
+                <h4 class="text-xl font-bold text-gray-900 mb-3">Work Visas</h4>
+                <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                    Employer sponsorship, skilled migration, and temporary work routes to your dream career.
+                </p>
+                <a href="#contact-form" class="text-blue-600 font-semibold text-sm hover:text-blue-700">Learn More →</a>
+            </div>
+
+            <div class="service-card animate-slide-in-up" style="animation-delay: 0.3s;">
+                <div class="service-icon">👨‍👩‍👧</div>
+                <h4 class="text-xl font-bold text-gray-900 mb-3">Family Sponsorship</h4>
+                <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                    Spouse, partner, and dependent visa applications handled with care and expertise.
+                </p>
+                <a href="#contact-form" class="text-blue-600 font-semibold text-sm hover:text-blue-700">Learn More →</a>
+            </div>
+
+            <div class="service-card animate-slide-in-up" style="animation-delay: 0.4s;">
+                <div class="service-icon">🏛️</div>
+                <h4 class="text-xl font-bold text-gray-900 mb-3">Citizenship & Residency</h4>
+                <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                    Pathways to permanent residency and citizenship applications with full support.
+                </p>
+                <a href="#contact-form" class="text-blue-600 font-semibold text-sm hover:text-blue-700">Learn More →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6 lg:px-20">
+        <div class="text-center mb-12">
+            <span class="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">TESTIMONIALS</span>
+            <h2 class="text-4xl font-bold mb-6 text-gray-900">What Our Clients Say</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">Real stories from real people who achieved their immigration goals</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="testimonial-card animate-slide-in-up" style="animation-delay: 0.1s;">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">
+                    "Clear guidance and quick responses throughout our spouse visa application. The team made us feel supported every step of the way. Highly recommend!"
+                </p>
+                <p class="testimonial-author">Sarah & Robert Williams</p>
+                <p class="testimonial-role">UK Family Visa (2023)</p>
+            </div>
+
+            <div class="testimonial-card animate-slide-in-up" style="animation-delay: 0.2s;">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">
+                    "Professional team with excellent outcomes. The student visa process was made simple and straightforward. Best decision we made!"
+                </p>
+                <p class="testimonial-author">Hana Nguyen</p>
+                <p class="testimonial-role">Student Visa (2024)</p>
+            </div>
+
+            <div class="testimonial-card animate-slide-in-up" style="animation-delay: 0.3s;">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">
+                    "They turned a stressful process into a smooth experience. Constant updates, clear steps, and professional handling of all documents."
+                </p>
+                <p class="testimonial-author">Michael Johnson</p>
+                <p class="testimonial-role">Work Visa (2023)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6 lg:px-20">
+        <div class="text-center mb-12">
+            <span class="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">HOW IT WORKS</span>
+            <h2 class="text-4xl font-bold mb-6 text-gray-900">Your Immigration Journey</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">A simple 4-step process to success</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="step-card animate-slide-in-up" style="animation-delay: 0.1s;">
+                <div class="step-number">1</div>
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Free Assessment</h4>
+                <p class="text-gray-600 text-sm">
+                    Submit your details and receive a comprehensive eligibility assessment within 48 hours.
+                </p>
+            </div>
+
+            <div class="step-card animate-slide-in-up" style="animation-delay: 0.2s;">
+                <div class="step-number">2</div>
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Document Checklist</h4>
+                <p class="text-gray-600 text-sm">
+                    Receive a personalized checklist and guidance for preparing all required documents.
+                </p>
+            </div>
+
+            <div class="step-card animate-slide-in-up" style="animation-delay: 0.3s;">
+                <div class="step-number">3</div>
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Timeline & Estimate</h4>
+                <p class="text-gray-600 text-sm">
+                    Get estimated timeline and transparent fee breakdown before committing.
+                </p>
+            </div>
+
+            <div class="step-card animate-slide-in-up" style="animation-delay: 0.4s;">
+                <div class="step-number">4</div>
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Full Support</h4>
+                <p class="text-gray-600 text-sm">
+                    We manage submissions and keep you updated throughout the entire process.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA Section -->
+<section class="py-20 px-6 lg:px-20">
+    <div class="container mx-auto">
+        <div class="cta-section py-16 px-8 lg:px-12">
+            <div class="cta-content">
+                <div class="text-center max-w-2xl mx-auto">
+                    <h2 class="text-4xl font-bold text-white mb-4">Ready to Start Your Journey?</h2>
+                    <p class="text-lg text-gray-100 opacity-90 mb-8">
+                        Begin with a free assessment and receive a clear roadmap, document checklist, and timeline tailored to your case.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-6 text-white text-left">
+                            <p class="text-2xl mb-2">📋</p>
+                            <h3 class="font-bold mb-2">Free Assessment</h3>
+                            <p class="text-sm opacity-90">Send basic details and we'll review eligibility within 48 hours</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 backdrop-blur rounded-lg p-6 text-white text-left">
+                            <p class="text-2xl mb-2">📝</p>
+                            <h3 class="font-bold mb-2">Document Checklist</h3>
+                            <p class="text-sm opacity-90">Personalized guidance to prepare your application correctly</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#contact-form" class="btn-primary text-white font-semibold px-8 py-4 rounded-lg inline-block relative z-10">
+                            Get Started Now
+                        </a>
+                        <a href="tel:+12122623200" class="btn-secondary text-white font-semibold px-8 py-4 rounded-lg inline-block">
+                            📞 Call Us Now
+                        </a>
+                    </div>
+
+                    <p class="text-sm text-gray-100 mt-8 opacity-80">
+                        📧 Email: <a href="mailto:info@fivenine.com" class="underline hover:opacity-100">info@fivenine.com</a> | 
+                        📞 Phone: <a href="tel:+12122623200" class="underline hover:opacity-100">+1 (212) 262-3200</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Smooth scroll behavior
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Form submission handler
+    const form = document.getElementById('contactForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const submitText = document.getElementById('submitText');
+            const submitSpinner = document.getElementById('submitSpinner');
+            const submitBtn = form.querySelector('button[type="submit"]');
+
+            submitText.style.display = 'none';
+            submitSpinner.style.display = 'inline';
+            submitBtn.disabled = true;
+        });
+    }
+
+    // Field validation feedback
+    const inputs = document.querySelectorAll('.form-input, .form-textarea, .form-select');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.style.borderColor = '#1e40af';
+        });
+
+        input.addEventListener('blur', function() {
+            if (this.value.trim() !== '') {
+                this.style.borderColor = '#10b981';
+            }
+        });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-slide-in-up, .animate-scale-in').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        observer.observe(el);
+    });
+</script>
+
+{% endblock %}

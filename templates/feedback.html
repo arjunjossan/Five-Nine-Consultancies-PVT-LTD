@@ -1,0 +1,196 @@
+ {% extends "base.html" %}
+{% load static %}
+{% block content %} 
+
+<head>
+
+
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Information</title>
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<style>
+
+    /* Wrapper */
+.feedback-section {
+  background: #fcf6f2ff;
+  padding: 40px 20px;
+}
+
+/* Container */
+.feedback-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Title */
+.feedback-title {
+  text-align: center;
+  color:  #ff7b07ff;
+  margin-bottom: 25px;
+  font-weight:bold;
+}
+
+/* Form */
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Rows */
+.feedback-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Fields */
+.feedback-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.feedback-field label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.feedback-field input,
+.feedback-field select,
+.feedback-field textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+  width: 100%;
+}
+
+.feedback-field textarea {
+  resize: none;
+}
+
+.full-width {
+  flex: 100%;
+}
+
+/* Emojis */
+.feedback-emojis {
+  display: flex;
+  gap: 15px;
+  font-size: 30px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.feedback-status {
+  color: red;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+/* Button */
+.feedback-btn {
+  width: 100%;
+  background: #ffffffff;
+  border:1px solid  #ff7b07ff;
+  color: #ff7b07ff;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.feedback-btn:hover {
+  background:  #ff7b07ff;
+  color: #ffffffff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .feedback-row {
+    flex-direction: column;
+  }
+}
+
+
+</style>
+</head>
+
+<section style="margin-top:110px" class="feedback-section">
+  <div class="feedback-container">
+    <h2 class="feedback-title">Your Feedback is very important for us.</h2>
+
+    <form class="feedback-form">
+      <div class="feedback-row">
+        <div class="feedback-field">
+          <label>Name</label>
+          <input type="text" placeholder="Your Name">
+        </div>
+        <div class="feedback-field">
+          <label>Email id</label>
+          <input type="email" placeholder="Your Email">
+        </div>
+      </div>
+
+      <div class="feedback-row">
+        <div class="feedback-field">
+          <label>Contact Number</label>
+          <input type="text" placeholder="Contact Number">
+        </div>
+        <div class="feedback-field">
+          <label>City</label>
+          <input type="text" placeholder="City">
+        </div>
+      </div>
+
+      <div class="feedback-row">
+        <div class="feedback-field">
+          <label>How satisfied are you with our services? *</label>
+          <div class="feedback-emojis">
+            <span>😊</span>
+            <span>😐</span>
+            <span>☹️</span>
+          </div>
+          <p class="feedback-status">Not Satisfied</p>
+        </div>
+        <div class="feedback-field">
+          <label>Feedback For</label>
+          <select>
+            <option>All Services</option>
+            <option>Study Visa</option>
+            <option>Immigration</option>
+            <option>IELTS/PTE Coaching</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="feedback-row">
+        <div class="feedback-field full-width">
+          <label>Please Leave your Feedback below:</label>
+          <textarea rows="4" placeholder="Leave your Feedback here..."></textarea>
+        </div>
+      </div>
+
+      <div class="feedback-row">
+        <button type="submit" class="feedback-btn">Apply Now !</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+
+
+{% endblock  %}

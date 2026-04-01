@@ -1,0 +1,1395 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-blue: #0d6efd;
+    --primary-red: #dc2626;
+    --light-bg: #f8fafc;
+    --card-bg: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, rgba(14, 110, 253, 0.05) 0%, rgba(255, 255, 255, 0.95) 50%, rgba(220, 38, 38, 0.05) 100%);
+    color: #1e293b;
+    overflow-x: hidden;
+    position: relative;
+    margin-top: 100px;
+}
+
+/* Airport Background with Overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.9) 100%),
+        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80') center/cover;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Animated Airplane Logo */
+.animated-plane-logo {
+    position: fixed;
+    font-size: 3.5rem;
+    opacity: 0.25;
+    animation: flyDiagonal 30s infinite linear;
+    z-index: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 8px rgba(13, 110, 253, 0.3));
+}
+
+.animated-plane-logo:nth-child(1) {
+    color: #0d6efd;
+    animation-delay: 0s;
+    top: 10%;
+}
+
+.animated-plane-logo:nth-child(2) {
+    color: #dc2626;
+    animation-delay: 10s;
+    top: 40%;
+}
+
+.animated-plane-logo:nth-child(3) {
+    color: #1d4ed8;
+    animation-delay: 20s;
+    top: 70%;
+}
+
+@keyframes flyDiagonal {
+    0% {
+        left: -15%;
+        transform: translateY(0) rotate(-15deg) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.25;
+    }
+    50% {
+        transform: translateY(-50px) rotate(0deg) scale(1.2);
+    }
+    90% {
+        opacity: 0.25;
+    }
+    100% {
+        left: 115%;
+        transform: translateY(-20px) rotate(15deg) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Airport Runway Lines */
+.runway-line {
+    position: fixed;
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.2), transparent);
+    animation: moveRunway 8s infinite linear;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.runway-line:nth-child(4) { top: 15%; animation-delay: 0s; }
+.runway-line:nth-child(5) { top: 35%; animation-delay: 2s; }
+.runway-line:nth-child(6) { top: 55%; animation-delay: 4s; }
+.runway-line:nth-child(7) { top: 75%; animation-delay: 6s; }
+
+@keyframes moveRunway {
+    0% {
+        left: -200px;
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+/* Airline Logos Floating */
+.airline-logo {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    animation: floatAirline 15s infinite ease-in-out;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.airline-logo:nth-child(8) {
+    top: 20%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.airline-logo:nth-child(9) {
+    top: 60%;
+    right: 10%;
+    animation-delay: 5s;
+}
+
+.airline-logo:nth-child(10) {
+    bottom: 20%;
+    left: 15%;
+    animation-delay: 10s;
+}
+
+@keyframes floatAirline {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateY(-30px) rotate(180deg);
+        opacity: 0.9;
+    }
+}
+
+.airline-logo svg {
+    width: 50px;
+    height: 50px;
+    color: #0d6efd;
+}
+
+/* Cloud Shapes */
+.cloud {
+    position: fixed;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4));
+    border-radius: 100px;
+    opacity: 0.8;
+    animation: floatCloud 30s infinite ease-in-out;
+    z-index: 0;
+    pointer-events: none;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.cloud:nth-child(11) {
+    width: 200px;
+    height: 80px;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.cloud:nth-child(12) {
+    width: 250px;
+    height: 100px;
+    top: 60%;
+    right: 15%;
+    animation-delay: 5s;
+}
+
+.cloud:nth-child(13) {
+    width: 180px;
+    height: 70px;
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 10s;
+}
+
+@keyframes floatCloud {
+    0%, 100% {
+        transform: translate(0, 0);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate(50px, -30px);
+        opacity: 0.6;
+    }
+}
+
+/* Ticket Shape Animation */
+.ticket-shape {
+    position: fixed;
+    width: 120px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.15), rgba(220, 38, 38, 0.15));
+    border: 2px dashed rgba(13, 110, 253, 0.4);
+    border-radius: 8px;
+    animation: ticketFloat 20s infinite ease-in-out;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.ticket-shape:nth-child(14) {
+    top: 25%;
+    right: 10%;
+    animation-delay: 0s;
+}
+
+.ticket-shape:nth-child(15) {
+    bottom: 30%;
+    right: 20%;
+    animation-delay: 8s;
+}
+
+@keyframes ticketFloat {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(30px, -40px) rotate(10deg);
+        opacity: 1;
+    }
+}
+
+/* Globe Dots */
+.globe-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, #0d6efd, #dc2626);
+    border-radius: 50%;
+    animation: pulseGlobe 3s infinite ease-in-out;
+    z-index: 0;
+    pointer-events: none;
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.6);
+}
+
+@keyframes pulseGlobe {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.8);
+        opacity: 1;
+    }
+}
+
+.globe-dot:nth-child(16) { top: 20%; left: 15%; animation-delay: 0s; }
+.globe-dot:nth-child(17) { top: 50%; right: 20%; animation-delay: 1s; }
+.globe-dot:nth-child(18) { bottom: 25%; left: 30%; animation-delay: 2s; }
+
+/* Header Section */
+header {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.15);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    position: relative;
+    z-index: 1;
+}
+
+.logo-animation {
+    animation: rotatePlane 3s ease-in-out infinite;
+}
+
+@keyframes rotatePlane {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(360deg); }
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #0d6efd 0%, #dc2626 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.small-muted {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.book {
+    background: linear-gradient(135deg, #0d6efd 0%, #0056d2 100%);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.book::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.book:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.book:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(13, 110, 253, 0.6);
+    color: #ffffff;
+}
+
+/* Hero Section with Airport Background */
+.hero {
+    background: 
+        linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(240, 249, 255, 0.95)),
+        url('https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=1200&q=80') center/cover;
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.15);
+    border-radius: 24px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(13, 110, 253, 0.15), transparent);
+    border-radius: 50%;
+    animation: pulseHero 5s infinite ease-in-out;
+}
+
+@keyframes pulseHero {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.3); opacity: 0.8; }
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0d6efd 0%, #dc2626 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+.hero .lead {
+    font-size: 1.1rem;
+    color: #475569;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.hero ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.hero ul li {
+    padding: 0.8rem 0;
+    padding-left: 2.5rem;
+    position: relative;
+    color: #475569;
+    transition: all 0.3s ease;
+}
+
+.hero ul li:hover {
+    color: #1e293b;
+    transform: translateX(10px);
+}
+
+.hero ul li::before {
+    content: '✈️';
+    position: absolute;
+    left: 0;
+    font-size: 1.4rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Feature Cards */
+.feature-card {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.15);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.08) 0%, rgba(220, 38, 38, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(13, 110, 253, 0.4);
+    box-shadow: 0 20px 50px rgba(13, 110, 253, 0.25);
+}
+
+.feature-card h5 {
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #0d6efd 0%, #0056d2 100%);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.6rem;
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Travel Rules & Regulations Section */
+.info-section {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.15);
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin: 2rem 0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.info-section h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.info-section h3::before {
+    content: '📋';
+    font-size: 2.5rem;
+}
+
+.rule-card {
+    background: rgba(13, 110, 253, 0.05);
+    border-left: 4px solid #0d6efd;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.rule-card:hover {
+    background: rgba(13, 110, 253, 0.1);
+    transform: translateX(10px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.15);
+}
+
+.rule-card h6 {
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rule-card p {
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Form Section */
+.form-card {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.15);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.form-card h4 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.form-control,
+.form-select {
+    padding: 0.8rem 1rem;
+    border: 2px solid rgba(13, 110, 253, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+}
+
+/* Process Steps */
+.step-card {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.15);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.step-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.15), transparent);
+    transition: left 0.5s;
+}
+
+.step-card:hover::before {
+    left: 100%;
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(13, 110, 253, 0.4);
+    box-shadow: 0 15px 40px rgba(13, 110, 253, 0.2);
+}
+
+.step-number {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #0d6efd 0%, #0056d2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 800;
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.5);
+    margin-bottom: 1rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* FAQ Accordion */
+.accordion-item {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.15);
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+    border-color: rgba(13, 110, 253, 0.4);
+    box-shadow: 0 8px 25px rgba(13, 110, 253, 0.2);
+}
+
+.accordion-button {
+    font-weight: 600;
+    color: #1e293b;
+    background: transparent;
+    padding: 1.25rem;
+}
+
+.accordion-button:not(.collapsed) {
+    background: rgba(13, 110, 253, 0.08);
+    color: #0d6efd;
+}
+
+.accordion-button::after {
+    filter: invert(35%) sepia(90%) saturate(2000%) hue-rotate(195deg);
+}
+
+/* Success Modal */
+.success-wrapper {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+.success-modal {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.2);
+    border-radius: 24px;
+    padding: 3rem;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    animation: slideUp 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.success-icon-wrapper {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    animation: bounceIn 0.6s ease;
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.success-icon-wrapper svg {
+    width: 55px;
+    height: 55px;
+    color: white;
+}
+
+/* Contact Section */
+.contact-card {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.15);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.contact-card h5 {
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    color: #475569;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    color: #0d6efd;
+    transform: translateX(5px);
+}
+
+.contact-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #0d6efd 0%, #0056d2 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Footer */
+footer {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(13, 110, 253, 0.15);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2rem;
+    }
+    
+    .animated-plane-logo,
+    .cloud,
+    .ticket-shape,
+    .airline-logo,
+    .runway-line {
+        display: none;
+    }
+    
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+}
+
+/* Scroll Progress */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0d6efd, #dc2626);
+    width: 0%;
+    transition: width 0.3s ease;
+    z-index: 9999;
+}
+</style>
+
+<br><br>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Animated Background Elements -->
+<div class="animated-plane-logo"><i class="fas fa-plane"></i></div>
+<div class="animated-plane-logo"><i class="fas fa-plane"></i></div>
+<div class="animated-plane-logo"><i class="fas fa-plane"></i></div>
+
+<div class="runway-line"></div>
+<div class="runway-line"></div>
+<div class="runway-line"></div>
+<div class="runway-line"></div>
+
+<div class="airline-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.56 3.91a1 1 0 0 0-1.45 0l-6.39 6.9-6.7-1.26a1 1 0 0 0-.84.26L2.31 12.7a1 1 0 0 0-.07 1.32l3.54 4.13a1 1 0 0 0 1.33.12l2.86-2.27 1.81 2.14a1 1 0 0 0 1.39.12l2.65-2.15 4.63 2.77a1 1 0 0 0 1.37-.36l3.39-5.88a1 1 0 0 0-.37-1.36z"/>
+    </svg>
+</div>
+<div class="airline-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+    </svg>
+</div>
+<div class="airline-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49s7.12-1.9 16.57-4.43c.81-.23 1.28-1.05 1.07-1.85z"/>
+    </svg>
+</div>
+
+<div class="cloud"></div>
+<div class="cloud"></div>
+<div class="cloud"></div>
+
+<div class="ticket-shape"></div>
+<div class="ticket-shape"></div>
+
+<div class="globe-dot"></div>
+<div class="globe-dot"></div>
+<div class="globe-dot"></div>
+
+<div class="container py-4" style="position: relative; z-index: 1;">
+  <header class="d-flex align-items-center justify-content-between mb-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="logo-animation" style="width: 55px; height: 55px; background: linear-gradient(135deg, #0d6efd, #dc2626); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.6rem; box-shadow: 0 8px 25px rgba(13, 110, 253, 0.4);">
+        <i class="fas fa-plane-departure"></i>
+      </div>
+      <div>
+        <h1 class="h5 mb-0">Five Nine Consultancies</h1>
+        <div class="small-muted">Trusted Visa & Air Ticket Services</div>
+      </div>
+    </div>
+    <nav><a class="book" href="#booking"><i class="fas fa-ticket-alt me-2"></i>Book Ticket</a></nav>
+  </header>
+
+  <section class="hero rounded-3">
+    <div class="row align-items-center">
+      <div class="col-md-7">
+        <h2 class="display-6">✈️ Air Tickets — Fast, Secure, Affordable</h2>
+        <p class="lead">We provide fully documented flight itineraries & tickets required by embassies and consulates. Get assistance with visa-friendly reservation, quick turnaround, and delivery via email.</p>
+        <ul>
+          <li>Embassy-approved itineraries & confirmed e-tickets</li>
+          <li>Live pricing & secure booking with major airlines</li>
+          <li>24–48 hour delivery for reservation confirmations</li>
+          <li>Student discounts & special tourist packages available</li>
+        </ul>
+        <br>
+        <a href="#booking" class="book"><i class="fas fa-paper-plane me-2"></i>Get a Quote</a>
+      </div>
+      <div class="col-md-5 text-center">
+        <div style="font-size: 12rem; opacity: 0.15; color: #0d6efd;">
+          <i class="fas fa-globe-americas"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-4">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <h5>
+            <div class="feature-icon">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            Embassy-Friendly Itineraries
+          </h5>
+          <p class="small-muted mb-0">Reservation or e-ticket formats accepted by consulates worldwide for visa applications.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <h5>
+            <div class="feature-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            Express Processing
+          </h5>
+          <p class="small-muted mb-0">Most documentation delivered within 24–48 hours. Urgent same-day options available.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <h5>
+            <div class="feature-icon">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            Transparent Pricing
+          </h5>
+          <p class="small-muted mb-0">No hidden fees — clear breakdown with every quote. Student & group discounts offered.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Travel Rules & Regulations Section -->
+  <section class="info-section mb-5">
+    <h3>Travel Rules & Regulations 2025</h3>
+    
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-passport me-2"></i>Passport Validity</h6>
+          <p>Your passport must be valid for at least 6 months beyond your intended return date. Ensure you have at least 2-3 blank pages for visa stamps and entry/exit stamps.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-user-graduate me-2"></i>For Student Travelers</h6>
+          <p>Students must carry enrollment letter, valid student ID, and proof of accommodation. Many airlines offer student discounts (10-25% off) — inquire during booking.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-suitcase-rolling me-2"></i>Baggage Allowance</h6>
+          <p><strong>Checked:</strong> Usually 23kg (50 lbs) for economy, 32kg for business. <strong>Carry-on:</strong> 7-10kg with dimensions not exceeding 55x40x23 cm. Restrictions on liquids (100ml containers).</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-shield-virus me-2"></i>Health & Vaccination</h6>
+          <p>Check destination-specific requirements. COVID-19 vaccination proof may be required. Yellow fever certificate mandatory for certain African/South American countries.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-clock me-2"></i>Check-in Requirements</h6>
+          <p><strong>Domestic:</strong> Arrive 2 hours before departure. <strong>International:</strong> Arrive 3-4 hours before. Online check-in opens 24-48 hours prior to departure.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-ban me-2"></i>Prohibited Items</h6>
+          <p>No sharp objects, flammable liquids, explosives, lithium batteries in checked baggage, power banks >160Wh. E-cigarettes only in carry-on. Check airline-specific restrictions.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-money-bill-wave me-2"></i>Currency Declaration</h6>
+          <p>Declare amounts exceeding $10,000 (or equivalent) when entering most countries. Keep receipts for currency exchange transactions.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-child me-2"></i>Minor Travelers</h6>
+          <p>Children under 18 traveling alone or with one parent need notarized consent letter from non-accompanying parent(s), birth certificate, and special airline forms.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-pills me-2"></i>Medication Rules</h6>
+          <p>Carry prescription medicines in original packaging with doctor's letter. Declare controlled substances. Insulin and medical devices allowed with proper documentation.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-receipt me-2"></i>Tax & Duty Free</h6>
+          <p>Allowances vary by country. Generally: 1-2L alcohol, 200 cigarettes, goods up to $800-1500 value. Declare all purchases over the limit to avoid penalties.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-paw me-2"></i>Pet Travel</h6>
+          <p>Requires health certificate, rabies vaccination (21+ days old), microchip, and import permit. Airlines charge $100-500. Some countries require quarantine.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="rule-card">
+          <h6><i class="fas fa-exclamation-triangle me-2"></i>Travel Insurance</h6>
+          <p>Highly recommended! Covers trip cancellation, medical emergencies, lost baggage. Many countries require proof of insurance (min €30,000 coverage for Schengen).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-info mt-4" style="background: rgba(13, 110, 253, 0.1); border: 2px solid rgba(13, 110, 253, 0.3); border-radius: 12px;">
+      <h6 style="color: #0d6efd; font-weight: 700;"><i class="fas fa-info-circle me-2"></i>Important Note</h6>
+      <p class="mb-0" style="color: #475569;">Rules and regulations are subject to change. Always verify current requirements with your airline and destination country's embassy before travel. Our team stays updated with the latest travel advisories.</p>
+    </div>
+  </section>
+
+  <section id="booking" class="mb-5">
+    <div class="form-card">
+      <h4>
+        <i class="fas fa-ticket-alt" style="color: #0d6efd;"></i>
+        Air Ticket Request
+      </h4>
+      <p class="small-muted">Fill in the details below. We'll email you the itinerary/eticket and invoice.</p>
+
+      {% if airtickets %}
+      <div class="success-wrapper" id="success-message-wrapper">
+        <div class="success-modal">
+          <div class="success-icon-wrapper">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          
+          <h2 style="font-size: 1.75rem; font-weight: 700; color: #1e293b; margin-bottom: 1rem;">Form Submitted Successfully!</h2>
+          <p style="color: #475569; margin-bottom: 1.5rem;">
+            Thank you for submitting your details. Our team will contact you within 24 hours with your flight itinerary.
+          </p>
+
+          <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 2rem;">
+            For urgent queries, reach us at <a href="mailto:info@fivenine.com" style="color: #0d6efd; font-weight: 600;">info@fivenine.com</a>
+          </p>
+
+          <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <a href="/airtickets/" class="book" style="text-decoration: none;">
+              <i class="fas fa-check me-2"></i>OK, Got It
+            </a>
+            <a href="/" style="padding: 0.75rem 1.5rem; border-radius: 12px; border: 2px solid #0d6efd; color: #0d6efd; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+              <i class="fas fa-home me-2"></i>Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        function closePrompt() {
+          document.getElementById("success-message-wrapper").style.display = "none";
+        }
+        setTimeout(closePrompt, 8000);
+      </script>
+      {% endif %}
+
+      <form method="post" action="/airticketsform/">
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label"><i class="fas fa-route me-2" style="color: #0d6efd;"></i>Trip Type</label>
+            <select class="form-select" name="trip_type" required>
+              <option value="oneway">One-way</option>
+              <option value="round">Round-trip</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label"><i class="fas fa-map-marker-alt me-2" style="color: #0d6efd;"></i>From (City / Airport)</label>
+            <input class="form-control" name="origin" placeholder="e.g. Delhi (DEL)" required>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label"><i class="fas fa-map-marker-alt me-2" style="color: #dc2626;"></i>To (City / Airport)</label>
+            <input class="form-control" name="destination" placeholder="e.g. London (LON)" required>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label"><i class="far fa-calendar me-2" style="color: #0d6efd;"></i>Departure Date</label>
+            <input type="date" class="form-control" name="depart_date" required>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label"><i class="far fa-calendar-check me-2" style="color: #0d6efd;"></i>Return Date (if applicable)</label>
+            <input type="date" class="form-control" name="return_date">
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label"><i class="fas fa-users me-2" style="color: #0d6efd;"></i>Passengers</label>
+            <input type="number" class="form-control" name="passengers" min="1" value="1" required>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label"><i class="fas fa-chair me-2" style="color: #0d6efd;"></i>Class</label>
+            <select class="form-select" name="travel_class">
+              <option>Economy</option>
+              <option>Premium Economy</option>
+              <option>Business</option>
+              <option>First</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label"><i class="fas fa-globe me-2" style="color: #0d6efd;"></i>Visa Country</label>
+            <input class="form-control" name="visa_country" placeholder="Country where visa is applied" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label"><i class="fas fa-user me-2" style="color: #0d6efd;"></i>Full Name (as on passport)</label>
+            <input class="form-control" name="full_name" required>
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label"><i class="fas fa-passport me-2" style="color: #0d6efd;"></i>Passport No. (optional)</label>
+            <input class="form-control" name="passport_no">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label"><i class="fas fa-envelope me-2" style="color: #0d6efd;"></i>Contact Email</label>
+            <input type="email" class="form-control" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label"><i class="fab fa-whatsapp me-2" style="color: #25d366;"></i>Phone (WhatsApp preferred)</label>
+            <input class="form-control" name="phone" placeholder="+91 98XXXXXXXX" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label"><i class="fas fa-user-tag me-2" style="color: #0d6efd;"></i>Traveler Type</label>
+            <select class="form-select" name="traveler_type">
+              <option>Regular Tourist</option>
+              <option>Student (Discount Available)</option>
+              <option>Business Traveler</option>
+              <option>Senior Citizen</option>
+              <option>Group Travel</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label"><i class="fas fa-clock me-2" style="color: #0d6efd;"></i>Urgency</label>
+            <select class="form-select" name="urgency">
+              <option>Standard (24-48 hours)</option>
+              <option>Urgent (Same Day - Extra Charge)</option>
+              <option>Super Urgent (4-6 hours - Premium)</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label"><i class="fas fa-comment-dots me-2" style="color: #0d6efd;"></i>Special Requests / Notes</label>
+            <textarea class="form-control" name="notes" rows="3" placeholder="e.g. Student ID required, embassy-specific format, seat preference, meal requirements"></textarea>
+          </div>
+
+          <div class="col-12 d-flex justify-content-end gap-2 flex-wrap">
+            <a href="mailto:info@fivenine.com" style="padding: 0.75rem 1.5rem; border-radius: 12px; border: 2px solid #0d6efd; color: #0d6efd; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+              <i class="fas fa-envelope me-2"></i>Email Us
+            </a>
+            <button type="submit" class="book">
+              <i class="fas fa-paper-plane me-2"></i>Request Itinerary
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h5 style="font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 2rem;">
+      <span style="background: linear-gradient(135deg, #0d6efd 0%, #dc2626 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        <i class="fas fa-clipboard-list me-2"></i>How It Works
+      </span>
+    </h5>
+    <div class="row g-3 mt-2">
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h6 style="font-weight: 700; color: #1e293b; margin-bottom: 0.75rem;">Step 1 — Submit Request</h6>
+          <p class="small-muted mb-0">Fill out the form with your travel details, passenger information, and any special requirements. Choose urgency level.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h6 style="font-weight: 700; color: #1e293b; margin-bottom: 0.75rem;">Step 2 — Quote & Payment</h6>
+          <p class="small-muted mb-0">Receive detailed quotation via email. Secure payment via bank transfer, UPI, or card. Student/group discounts applied automatically.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h6 style="font-weight: 700; color: #1e293b; margin-bottom: 0.75rem;">Step 3 — Instant Delivery</h6>
+          <p class="small-muted mb-0">Get embassy-acceptable itinerary/e-ticket via email with PNR, booking reference, and official invoice within promised timeframe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h5 style="font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 2rem;">
+      <span style="background: linear-gradient(135deg, #0d6efd 0%, #dc2626 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        <i class="fas fa-question-circle me-2"></i>Frequently Asked Questions
+      </span>
+    </h5>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faqOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+            <i class="fas fa-ticket-alt me-2" style="color: #0d6efd;"></i>Are these real tickets or just dummy bookings?
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body small-muted">We provide genuine confirmed reservations or fully paid e-tickets depending on embassy requirements and your preference. All include valid PNR numbers verifiable with airlines. The document type will be clarified in the quote.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faqTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+            <i class="far fa-clock me-2" style="color: #0d6efd;"></i>How long does it take to receive documents?
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body small-muted">Standard processing: 24–48 hours. Urgent same-day service available (4-12 hours) at additional cost. Super urgent processing (4-6 hours) available for premium charge. All deliveries via email.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faqThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+            <i class="fas fa-percentage me-2" style="color: #0d6efd;"></i>Do you offer student discounts?
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body small-muted">Yes! Students get 10-25% off on flight bookings with valid student ID. Additional discounts for group travel (5+ passengers). Institutional tie-ups available for universities and colleges.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faqFour">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+            <i class="fas fa-undo me-2" style="color: #0d6efd;"></i>What if my visa gets rejected?
+          </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body small-muted">For reservation-only bookings, no refund needed as full payment isn't made. For paid e-tickets, cancellation policies vary by airline. We assist with cancellation process and maximize refund recovery wherever possible.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faqFive">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+            <i class="fas fa-shield-alt me-2" style="color: #0d6efd;"></i>Is my data secure?
+          </button>
+        </h2>
+        <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body small-muted">Absolutely. We use SSL encryption for all transactions. Personal data is never shared with third parties except airlines/booking systems. GDPR compliant. All payment gateways are PCI-DSS certified.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faqSix">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix">
+            <i class="fas fa-globe-americas me-2" style="color: #0d6efd;"></i>Which countries/embassies accept these documents?
+          </button>
+        </h2>
+        <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body small-muted">Our itineraries are accepted by embassies worldwide including USA, UK, Canada, Schengen countries, Australia, New Zealand, UAE, and more. We format documents according to specific embassy requirements.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <div class="contact-card">
+      <div class="row">
+        <div class="col-md-6">
+          <h5><i class="fas fa-headset me-2" style="color: #0d6efd;"></i>24/7 Contact & Support</h5>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email:</strong><br>
+              <a href="mailto:info@fivenine.com" style="color: #0d6efd;">info@fivenine.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <strong>WhatsApp:</strong><br>
+              +91 98XXXXXXXX (Instant Response)
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <strong>Phone:</strong><br>
+              +91-XXX-XXX-XXXX
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <strong>Office:</strong><br>
+              123 Main Street, City, Country
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+          <div style="font-size: 10rem; opacity: 0.08; color: #0d6efd;">
+            <i class="fas fa-plane-departure"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div class="small-muted">© {{ year|default:2025 }} Five Nine Consultancies. All Rights Reserved.</div>
+      <div class="small-muted">Designed for visa & travel assistance | Trusted by 10,000+ travelers</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// Scroll Progress
+window.addEventListener('scroll', function() {
+    const scrollProgress = document.getElementById('scrollProgress');
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrollPercent = (scrollTop / scrollHeight) * 100;
+    scrollProgress.style.width = scrollPercent + '%';
+});
+
+// Auto-open first FAQ
+window.addEventListener('load', function() {
+    const firstCollapse = document.getElementById('collapseOne');
+    if (firstCollapse) {
+        firstCollapse.classList.add('show');
+    }
+});
+</script>
+
+{% endblock %}

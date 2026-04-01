@@ -1,0 +1,673 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Playfair Display', serif;
+    }
+
+    /* ==================== ADVANCED ANIMATIONS ==================== */
+    @keyframes fadeInScale {
+        from {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
+
+    @keyframes slideFromLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideFromRight {
+        from {
+            opacity: 0;
+            transform: translateX(100px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-25px) rotate(3deg); }
+    }
+
+    @keyframes morph {
+        0%, 100% { 
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            transform: rotate(0deg) scale(1);
+        }
+        25% { 
+            border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            transform: rotate(90deg) scale(1.05);
+        }
+        50% { 
+            border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%;
+            transform: rotate(180deg) scale(0.95);
+        }
+        75% { 
+            border-radius: 70% 30% 50% 50% / 40% 50% 60% 50%;
+            transform: rotate(270deg) scale(1.02);
+        }
+    }
+
+    @keyframes pulse-glow {
+        0%, 100% { 
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        }
+        50% { 
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+        }
+    }
+
+    @keyframes shimmer {
+        0% { 
+            background-position: -1000px 0;
+        }
+        100% { 
+            background-position: 1000px 0;
+        }
+    }
+
+    @keyframes rotate360 {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    @keyframes bounce-subtle {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .animate-fade-scale { animation: fadeInScale 0.8s ease-out forwards; }
+    .animate-slide-left { animation: slideFromLeft 0.8s ease-out forwards; }
+    .animate-slide-right { animation: slideFromRight 0.8s ease-out forwards; }
+    .animate-float { animation: float 8s ease-in-out infinite; }
+    .animate-morph { animation: morph 15s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    .animate-shimmer { animation: shimmer 3s linear infinite; }
+    .animate-rotate { animation: rotate360 20s linear infinite; }
+    .animate-bounce-subtle { animation: bounce-subtle 2s ease-in-out infinite; }
+
+    /* ==================== DECORATIVE ELEMENTS ==================== */
+    .shape-morph {
+        position: absolute;
+        filter: blur(80px);
+        opacity: 0.2;
+    }
+
+    .gradient-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.15;
+    }
+
+    /* ==================== MESH GRADIENT ==================== */
+    .mesh-gradient {
+        background: 
+            radial-gradient(at 27% 37%, hsla(215, 98%, 61%, 0.3) 0px, transparent 50%),
+            radial-gradient(at 97% 21%, hsla(125, 98%, 72%, 0.3) 0px, transparent 50%),
+            radial-gradient(at 52% 99%, hsla(354, 98%, 61%, 0.3) 0px, transparent 50%),
+            radial-gradient(at 10% 29%, hsla(256, 96%, 67%, 0.3) 0px, transparent 50%),
+            radial-gradient(at 97% 96%, hsla(38, 60%, 74%, 0.3) 0px, transparent 50%),
+            radial-gradient(at 33% 50%, hsla(222, 67%, 73%, 0.3) 0px, transparent 50%),
+            radial-gradient(at 79% 53%, hsla(343, 68%, 79%, 0.3) 0px, transparent 50%);
+    }
+
+    /* ==================== GLASS EFFECTS ==================== */
+    .glass-ultra {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(25px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .glass-card {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* ==================== HOVER EFFECTS ==================== */
+    .hover-lift-3d {
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        transform-style: preserve-3d;
+    }
+
+    .hover-lift-3d:hover {
+        transform: translateY(-20px) translateZ(50px) rotateX(5deg);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    .hover-glow {
+        transition: all 0.4s ease;
+    }
+
+    .hover-glow:hover {
+        box-shadow: 0 0 50px rgba(168, 85, 247, 0.6), 0 0 100px rgba(59, 130, 246, 0.4);
+    }
+
+    /* ==================== TESTIMONIAL STYLES ==================== */
+    .testimonial-card-alt {
+        position: relative;
+        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+        border-radius: 30px;
+        overflow: hidden;
+    }
+
+    .testimonial-card-alt::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        background-size: 200% 100%;
+        animation: shimmer 3s linear infinite;
+    }
+
+    /* ==================== SWIPER CUSTOM ==================== */
+    .swiper-pagination-bullet {
+        width: 12px;
+        height: 12px;
+        background: #cbd5e1;
+        opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        width: 30px;
+        border-radius: 6px;
+    }
+
+    /* ==================== CUSTOM SCROLLBAR ==================== */
+    ::-webkit-scrollbar {
+        width: 14px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        border: 3px solid #1e1b4b;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #764ba2 0%, #f093fb 100%);
+    }
+</style>
+<br><br>
+
+<!-- Hero Section - Split Design -->
+<section class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <!-- Animated Background -->
+    <div class="absolute inset-0">
+        <div class="absolute inset-0 mesh-gradient"></div>
+        
+        <!-- Morphing Shapes -->
+        <div class="shape-morph w-[800px] h-[800px] bg-blue-500 -top-96 -left-96 animate-morph"></div>
+        <div class="shape-morph w-[600px] h-[600px] bg-purple-500 top-1/4 right-0 animate-morph" style="animation-delay: 5s;"></div>
+        <div class="shape-morph w-[500px] h-[500px] bg-pink-500 bottom-0 left-1/3 animate-morph" style="animation-delay: 10s;"></div>
+        
+        <!-- Gradient Orbs -->
+        <div class="gradient-orb w-96 h-96 bg-cyan-400 top-20 right-20 animate-float"></div>
+        <div class="gradient-orb w-80 h-80 bg-fuchsia-400 bottom-20 left-20 animate-float" style="animation-delay: 3s;"></div>
+        
+        <!-- Grid Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+    </div>
+
+    <!-- Hero Content - Split Layout -->
+    <div class="relative z-10 container mx-auto px-6 lg:px-20">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="animate-slide-left">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-3 px-6 py-3 mb-8 glass-ultra rounded-full border border-white/20">
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-purple-600 border-2 border-white"></div>
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-600 border-2 border-white"></div>
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-pink-400 to-red-600 border-2 border-white"></div>
+                    </div>
+                    <span class="text-sm font-bold text-white">5000+ Success Stories</span>
+                </div>
+                
+                <!-- Main Heading -->
+                <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+                    Real People.
+                    <span class="block bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Real Success.
+                    </span>
+                </h1>
+                
+                <!-- Description -->
+                <p class="text-xl text-slate-300 mb-8 leading-relaxed">
+                    Discover how we've transformed <span class="text-white font-bold">thousands of lives</span> through our 
+                    expert immigration services. Every review tells a story of dreams realized.
+                </p>
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-3 gap-6 mb-8">
+                    <div class="text-center p-4 glass-ultra rounded-2xl">
+                        <div class="text-4xl font-black bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent mb-1">4.9</div>
+                        <div class="text-xs text-slate-300 font-semibold">★★★★★</div>
+                        <div class="text-xs text-slate-400 mt-1">Rating</div>
+                    </div>
+                    <div class="text-center p-4 glass-ultra rounded-2xl">
+                        <div class="text-4xl font-black bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent mb-1">98%</div>
+                        <div class="text-xs text-slate-300 font-semibold">SUCCESS</div>
+                        <div class="text-xs text-slate-400 mt-1">Rate</div>
+                    </div>
+                    <div class="text-center p-4 glass-ultra rounded-2xl">
+                        <div class="text-4xl font-black bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-1">5K+</div>
+                        <div class="text-xs text-slate-300 font-semibold">REVIEWS</div>
+                        <div class="text-xs text-slate-400 mt-1">Count</div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-4">
+                    <a href="#testimonials" class="group px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold rounded-full hover:shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 hover:scale-105 flex items-center gap-3">
+                        <span>Read Reviews</span>
+                        <i class="fas fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+                    </a>
+                    <a href="#share" class="px-8 py-4 glass-ultra text-white font-bold rounded-full border border-white/30 hover:bg-white/20 transition-all duration-300 flex items-center gap-3">
+                        <i class="fas fa-pen"></i>
+                        <span>Share Story</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Content - Featured Testimonials Preview -->
+            <div class="relative animate-slide-right">
+                <div class="relative">
+                    <!-- Floating Cards -->
+                    <div class="absolute top-0 right-0 w-72 glass-card p-6 rounded-3xl shadow-2xl animate-float">
+                        <div class="flex items-start gap-4 mb-4">
+                            <img src="https://i.pravatar.cc/150?img=1" alt="Client" class="w-14 h-14 rounded-full border-4 border-purple-500">
+                            <div>
+                                <h4 class="font-bold text-gray-900">Sarah Johnson</h4>
+                                <div class="text-yellow-500 text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm">"Exceptional service! They made my visa process seamless and stress-free."</p>
+                    </div>
+
+                    <div class="absolute top-40 left-0 w-64 glass-card p-6 rounded-3xl shadow-2xl animate-float" style="animation-delay: 2s;">
+                        <div class="flex items-start gap-4 mb-4">
+                            <img src="https://i.pravatar.cc/150?img=2" alt="Client" class="w-14 h-14 rounded-full border-4 border-blue-500">
+                            <div>
+                                <h4 class="font-bold text-gray-900">Michael Chen</h4>
+                                <div class="text-yellow-500 text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm">"Professional team with amazing results. Highly recommended!"</p>
+                    </div>
+
+                    <div class="absolute bottom-0 right-20 w-60 glass-card p-6 rounded-3xl shadow-2xl animate-float" style="animation-delay: 4s;">
+                        <div class="flex items-start gap-4 mb-4">
+                            <img src="https://i.pravatar.cc/150?img=3" alt="Client" class="w-14 h-14 rounded-full border-4 border-pink-500">
+                            <div>
+                                <h4 class="font-bold text-gray-900">Priya Sharma</h4>
+                                <div class="text-yellow-500 text-sm">★★★★★</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-sm">"Dream come true! Forever grateful for their expertise."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-subtle">
+        <div class="flex flex-col items-center gap-2 text-white">
+            <span class="text-sm font-semibold">Explore Stories</span>
+            <div class="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-2 bg-white rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Testimonials Carousel -->
+<section id="testimonials" class="relative py-20 bg-white overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-purple-50 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 w-1/2 h-full bg-gradient-to-r from-blue-50 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-6 lg:px-20">
+        <!-- Section Header -->
+        <div class="text-center mb-12 animate-fade-scale">
+            <div class="inline-block px-6 py-2 mb-6 bg-gradient-to-r from-purple-100 to-blue-100 rounded-full">
+                <span class="text-sm font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent uppercase tracking-wider">
+                    ⭐ Featured Stories
+                </span>
+            </div>
+            <h2 class="text-5xl md:text-6xl font-black text-gray-900 mb-4">
+                Success <span class="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent">Highlights</span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Handpicked testimonials from clients who achieved their immigration goals with our guidance
+            </p>
+        </div>
+
+        <!-- Swiper Carousel -->
+        <div class="swiper testimonials-swiper">
+            <div class="swiper-wrapper pb-16">
+                {% for testimonial in testimonialData %}
+                <div class="swiper-slide">
+                    <div class="testimonial-card-alt p-10 hover-lift-3d hover-glow">
+                        <!-- Quote Icon -->
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-lg">
+                                <i class="fas fa-quote-left text-white text-2xl"></i>
+                            </div>
+                            <div class="flex gap-1 text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial Text -->
+                        <p class="text-gray-700 text-lg leading-relaxed mb-8 min-h-[120px]">
+                            "{{ testimonial.testimonial_desc|striptags|truncatewords:30 }}"
+                        </p>
+
+                        <!-- Author Info -->
+                        <div class="flex items-center gap-4 pt-6 border-t border-gray-100">
+                            <div class="relative">
+                                <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full blur opacity-50"></div>
+                                <img src="{{ testimonial.testimonial_img.url }}" 
+                                     alt="{{ testimonial.testimonial_name }}" 
+                                     class="relative w-16 h-16 rounded-full object-cover border-4 border-white">
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 text-lg">{{ testimonial.testimonial_name }}</h4>
+                                <p class="text-purple-600 font-semibold text-sm">{{ testimonial.testimonial_position }}</p>
+                            </div>
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination -->
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Testimonials Section -->
+<section class="relative py-20 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0">
+        <div class="absolute inset-0 mesh-gradient opacity-30"></div>
+        <div class="gradient-orb w-96 h-96 bg-blue-500 top-0 right-0 animate-float"></div>
+        <div class="gradient-orb w-80 h-80 bg-pink-500 bottom-0 left-0 animate-float" style="animation-delay: 3s;"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-6 lg:px-20">
+        <div class="text-center mb-12 animate-fade-scale">
+            <div class="inline-block px-6 py-2 mb-6 glass-ultra rounded-full border border-white/20">
+                <span class="text-sm font-bold text-black uppercase tracking-wider">
+                    🎥 Video Testimonials
+                </span>
+            </div>
+            <h2 class="text-5xl md:text-6xl font-black text-blue-900 mb-4">
+                Hear Their <span class="bg-gradient-to-r from-cyan-400 to-pink-400 bg-clip-text text-transparent">Journey</span>
+            </h2>
+            <p class="text-xl text-slate-300 max-w-3xl mx-auto">
+                Watch real clients share their immigration success stories
+            </p>
+        </div>
+
+        <!-- Video Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for i in "123456" %}
+            <div class="group relative glass-ultra rounded-3xl overflow-hidden hover-lift-3d animate-fade-scale" style="animation-delay: {{ forloop.counter|add:'-1'|stringformat:'0.1f' }}s;">
+                <div class="aspect-video bg-gradient-to-br from-purple-600 to-blue-600 relative">
+                    <img src="https://picsum.photos/600/400?random={{ forloop.counter }}" alt="Video Thumbnail" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <button class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+                            <i class="fas fa-play text-purple-600 text-2xl ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-white text-lg mb-2">Success Story #{{ forloop.counter }}</h3>
+                    <p class="text-slate-300 text-sm">Watch how we helped achieve their dreams</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="relative py-20 bg-white overflow-hidden">
+    <div class="relative z-10 container mx-auto px-6 lg:px-20">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Stat 1 -->
+            <div class="text-center animate-fade-scale" style="animation-delay: 0.1s;">
+                <div class="relative inline-block mb-6">
+                    <div class="absolute inset-0 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-3xl blur-xl opacity-50 animate-pulse-glow"></div>
+                    <div class="relative w-28 h-28 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-3xl flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-star text-5xl text-white"></i>
+                    </div>
+                </div>
+                <div class="text-6xl font-black bg-gradient-to-r from-yellow-500 to-orange-500 bg-clip-text text-transparent mb-2">4.9</div>
+                <div class="text-gray-600 font-bold uppercase tracking-wide">Average Rating</div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="text-center animate-fade-scale" style="animation-delay: 0.2s;">
+                <div class="relative inline-block mb-6">
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-400 to-emerald-500 rounded-3xl blur-xl opacity-50 animate-pulse-glow"></div>
+                    <div class="relative w-28 h-28 bg-gradient-to-br from-green-400 to-emerald-500 rounded-3xl flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-users text-5xl text-white"></i>
+                    </div>
+                </div>
+                <div class="text-6xl font-black bg-gradient-to-r from-green-500 to-emerald-500 bg-clip-text text-transparent mb-2">5000+</div>
+                <div class="text-gray-600 font-bold uppercase tracking-wide">Happy Clients</div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="text-center animate-fade-scale" style="animation-delay: 0.3s;">
+                <div class="relative inline-block mb-6">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-500 rounded-3xl blur-xl opacity-50 animate-pulse-glow"></div>
+                    <div class="relative w-28 h-28 bg-gradient-to-br from-blue-400 to-purple-500 rounded-3xl flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-chart-line text-5xl text-white"></i>
+                    </div>
+                </div>
+                <div class="text-6xl font-black bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent mb-2">98%</div>
+                <div class="text-gray-600 font-bold uppercase tracking-wide">Success Rate</div>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="text-center animate-fade-scale" style="animation-delay: 0.4s;">
+                <div class="relative inline-block mb-6">
+                    <div class="absolute inset-0 bg-gradient-to-br from-pink-400 to-rose-500 rounded-3xl blur-xl opacity-50 animate-pulse-glow"></div>
+                    <div class="relative w-28 h-28 bg-gradient-to-br from-pink-400 to-rose-500 rounded-3xl flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-globe text-5xl text-white"></i>
+                    </div>
+                </div>
+                <div class="text-6xl font-black bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent mb-2">50+</div>
+                <div class="text-gray-600 font-bold uppercase tracking-wide">Countries</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section id="share" class="relative py-20 bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-600 overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0">
+        <div class="absolute inset-0 mesh-gradient opacity-40"></div>
+        <div class="shape-morph w-[600px] h-[600px] bg-white top-0 right-0 animate-morph"></div>
+        <div class="shape-morph w-[500px] h-[500px] bg-white bottom-0 left-0 animate-morph" style="animation-delay: 7s;"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-6 lg:px-20 text-center">
+        <div class="max-w-4xl mx-auto animate-fade-scale">
+            <!-- Icon -->
+            <div class="relative inline-block mb-8">
+                <div class="absolute inset-0 bg-white rounded-full blur-2xl opacity-50 animate-pulse-glow"></div>
+                <div class="relative w-32 h-32 bg-white rounded-full flex items-center justify-center shadow-2xl">
+                    <i class="fas fa-pen-fancy text-6xl bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent"></i>
+                </div>
+            </div>
+            
+            <h2 class="text-5xl md:text-7xl font-black text-white mb-6">
+                Share Your Success Story
+            </h2>
+            <p class="text-2xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Help others achieve their dreams by sharing your experience with our immigration services
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-10">
+                <a href="#" class="group px-12 py-6 bg-white text-purple-600 font-black rounded-full text-lg shadow-2xl hover:shadow-white/50 transition-all duration-300 hover:scale-110 flex items-center gap-3">
+                    <span>Write a Review</span>
+                    <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                </a>
+                
+                <a href="#" class="px-12 py-6 glass-ultra border-2 border-white text-white font-black rounded-full text-lg hover:bg-white/20 transition-all duration-300 flex items-center gap-3">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Contact Us</span>
+                </a>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-8">
+                <div class="flex items-center gap-3 text-white/80">
+                    <i class="fas fa-shield-alt text-2xl"></i>
+                    <span class="font-semibold">100% Secure</span>
+                </div>
+                <div class="w-px h-8 bg-white/30"></div>
+                <div class="flex items-center gap-3 text-white/80">
+                    <i class="fas fa-lock text-2xl"></i>
+                    <span class="font-semibold">Privacy Protected</span>
+                </div>
+                <div class="w-px h-8 bg-white/30"></div>
+                <div class="flex items-center gap-3 text-white/80">
+                    <i class="fas fa-check-circle text-2xl"></i>
+                    <span class="font-semibold">Verified Reviews</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+    // Initialize Swiper
+    const swiper = new Swiper('.testimonials-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        autoplay: {
+            delay: 5000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            640: {
+                slidesPerView: 2,
+            },
+            1024: {
+                slidesPerView: 3,
+            },
+        },
+    });
+
+    // Intersection Observer
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0) scale(1)';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-fade-scale, .animate-slide-left, .animate-slide-right').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Parallax Effect
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const shapes = document.querySelectorAll('.shape-morph, .gradient-orb');
+        
+        shapes.forEach((shape, index) => {
+            const speed = (index + 1) * 0.03;
+            shape.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+    });
+</script>
+
+{% endblock %}

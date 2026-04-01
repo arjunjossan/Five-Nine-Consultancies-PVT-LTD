@@ -1,0 +1,1689 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --primary: #0b63d3;
+    --primary-dark: #0952b0;
+    --accent: #f59e0b;
+    --accent-orange: #EB6222;
+    --success: #10b981;
+    --dark: #0b2546;
+    --muted: #64748b;
+    --light-bg: #f0f7ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fc 50%, #fef9f6 100%);
+    color: #1e293b;
+    overflow-x: hidden;
+    margin-top: 90px;
+}
+
+/* Scroll Progress */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0b63d3, #10b981, #f59e0b);
+    width: 0%;
+    z-index: 99999;
+    transition: width 0.2s ease;
+}
+
+/* ===== FLOATING BACKGROUND ELEMENTS ===== */
+.float-icon {
+    position: fixed;
+    font-size: 3rem;
+    opacity: 0.06;
+    animation: floatEducation 20s infinite ease-in-out;
+    z-index: 0;
+    pointer-events: none;
+    color: var(--primary);
+}
+.float-icon:nth-child(1) { top: 8%; left: 5%; animation-delay: 0s; }
+.float-icon:nth-child(2) { top: 25%; right: 8%; animation-delay: 4s; color: var(--accent); }
+.float-icon:nth-child(3) { top: 55%; left: 8%; animation-delay: 8s; color: var(--success); }
+.float-icon:nth-child(4) { bottom: 15%; right: 12%; animation-delay: 12s; }
+.float-icon:nth-child(5) { top: 40%; left: 85%; animation-delay: 6s; color: var(--accent); }
+
+@keyframes floatEducation {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.06; }
+    25% { transform: translate(25px, -35px) rotate(8deg); opacity: 0.1; }
+    50% { transform: translate(-20px, 25px) rotate(-5deg); opacity: 0.04; }
+    75% { transform: translate(30px, 20px) rotate(6deg); opacity: 0.08; }
+}
+
+/* Animated Globe */
+.globe-float {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #3b82f6 0%, #0b63d3 50%, #1e40af 100%);
+    box-shadow: inset 0 -8px 20px rgba(0,0,0,0.3), 0 10px 30px rgba(11, 99, 211, 0.25);
+    animation: globeSpin 15s infinite linear;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.15;
+}
+.globe-float::before {
+    content: '🌍';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.5rem;
+}
+.globe-float:nth-child(6) { top: 12%; right: 15%; }
+.globe-float:nth-child(7) { bottom: 18%; left: 8%; animation-delay: 7s; width: 60px; height: 60px; }
+.globe-float:nth-child(7)::before { font-size: 2rem; }
+
+@keyframes globeSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Graduation Caps */
+.cap-float {
+    position: fixed;
+    font-size: 3.5rem;
+    opacity: 0.08;
+    animation: capBounce 8s infinite ease-in-out;
+    z-index: 0;
+    pointer-events: none;
+}
+.cap-float:nth-child(8) { top: 20%; left: 12%; animation-delay: 0s; }
+.cap-float:nth-child(9) { bottom: 25%; right: 10%; animation-delay: 4s; }
+
+@keyframes capBounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* Plane Animation */
+.plane-float {
+    position: fixed;
+    font-size: 2.5rem;
+    opacity: 0.1;
+    animation: planeFly 25s infinite linear;
+    z-index: 0;
+    pointer-events: none;
+}
+.plane-float:nth-child(10) { top: 15%; left: -5%; }
+
+@keyframes planeFly {
+    0% { transform: translate(0, 0) rotate(15deg); opacity: 0; }
+    10% { opacity: 0.1; }
+    90% { opacity: 0.1; }
+    100% { transform: translate(110vw, 30vh) rotate(15deg); opacity: 0; }
+}
+
+/* Pulse Rings */
+.pulse-ring {
+    position: fixed;
+    border-radius: 50%;
+    border: 3px solid rgba(11, 99, 211, 0.15);
+    animation: ringPulse 5s infinite ease-out;
+    z-index: 0;
+    pointer-events: none;
+}
+.pulse-ring:nth-child(11) { width: 200px; height: 200px; top: 10%; left: 10%; }
+.pulse-ring:nth-child(12) { width: 160px; height: 160px; bottom: 12%; right: 10%; animation-delay: 2.5s; }
+
+@keyframes ringPulse {
+    0% { transform: scale(0.85); opacity: 0.35; }
+    50% { transform: scale(1.2); opacity: 0.1; }
+    100% { transform: scale(0.85); opacity: 0.35; }
+}
+
+/* Dotted Path */
+.dotted-path {
+    position: fixed;
+    width: 300px;
+    height: 150px;
+    border: 3px dashed rgba(11, 99, 211, 0.1);
+    border-radius: 50%;
+    animation: pathRotate 40s infinite linear;
+    z-index: 0;
+    pointer-events: none;
+}
+.dotted-path:nth-child(13) { top: 5%; right: 5%; }
+.dotted-path:nth-child(14) { bottom: 5%; left: 5%; animation-direction: reverse; }
+
+@keyframes pathRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===== MAIN WRAPPER ===== */
+.main-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+    background: linear-gradient(135deg, rgba(11, 99, 211, 0.92) 0%, rgba(16, 185, 129, 0.85) 100%);
+    background-size: cover;
+    background-position: center;
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(11, 99, 211, 0.2);
+    text-align: center;
+    color: white;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: heroGlow 10s infinite ease-in-out;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -40%;
+    left: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+    animation: heroGlow 8s infinite ease-in-out reverse;
+}
+
+@keyframes heroGlow {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    animation: badgePulse 2.5s infinite;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+@keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Country Buttons */
+.country-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.country-btn {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 0.6rem 1.25rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.country-btn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.country-btn.active {
+    background: white;
+    color: var(--primary);
+    border-color: white;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    transform: translateY(-3px);
+}
+
+.country-btn i {
+    font-size: 1.1rem;
+}
+
+/* Hero CTA */
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--accent-orange) 0%, #dc4b12 100%);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 10px 35px rgba(235, 98, 34, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.hero-cta:hover::before { width: 300px; height: 300px; }
+
+.hero-cta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 45px rgba(235, 98, 34, 0.5);
+}
+
+/* Hero Stats */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.hero-stat {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    text-align: center;
+    min-width: 120px;
+}
+
+.hero-stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+}
+
+.hero-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.85);
+    margin-top: 0.2rem;
+}
+
+/* ===== SECTION CARDS ===== */
+.section-card {
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(11, 99, 211, 0.08);
+    border-radius: 20px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.section-card:hover {
+    box-shadow: 0 15px 50px rgba(11, 99, 211, 0.08);
+    border-color: rgba(11, 99, 211, 0.12);
+}
+
+.section-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.section-title i {
+    color: var(--primary);
+}
+
+/* ===== FEATURE CARDS ===== */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.96);
+    border: 2px solid rgba(11, 99, 211, 0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--success), var(--accent));
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+}
+
+.feature-card:hover::before { transform: scaleX(1); }
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(11, 99, 211, 0.15);
+    box-shadow: 0 20px 50px rgba(11, 99, 211, 0.1);
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: white;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 25px rgba(11, 99, 211, 0.25);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.feature-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.4rem;
+}
+
+.feature-text {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+/* ===== COUNTRY DETAILS CARD ===== */
+.country-details {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.country-image {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.country-image:hover {
+    transform: scale(1.05);
+}
+
+.country-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.country-desc {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* Check List */
+.check-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+.check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: #475569;
+    transition: all 0.3s ease;
+}
+
+.check-list li:hover {
+    color: var(--dark);
+    transform: translateX(5px);
+}
+
+.check-list li i {
+    color: var(--success);
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+}
+
+/* ===== DESTINATIONS GALLERY ===== */
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+}
+
+.destination-img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.destination-img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ===== STATS CARDS ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(240,247,255,0.98));
+    border: 2px solid rgba(11, 99, 211, 0.1);
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(11, 99, 211, 0.05), transparent);
+    transition: left 0.5s;
+}
+
+.stat-card:hover::before { left: 100%; }
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 15px 40px rgba(11, 99, 211, 0.12);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--success));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+}
+
+/* ===== TESTIMONIALS & FAQ SECTION ===== */
+.testimonial-faq-section {
+    background: rgba(255,255,255,0.96);
+    border: 2px solid rgba(11, 99, 211, 0.08);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.tf-column .section-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+/* Testimonials 2x2 */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.testimonial-card {
+    background: linear-gradient(135deg, rgba(11, 99, 211, 0.04), transparent);
+    border-left: 4px solid rgba(11, 99, 211, 0.3);
+    border-radius: 10px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateX(5px);
+    background: linear-gradient(135deg, rgba(11, 99, 211, 0.08), transparent);
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #374151;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
+
+.testimonial-author {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* FAQ Grid */
+.faq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+}
+
+.faq-item {
+    background: rgba(255,255,255,0.98);
+    border: 2px solid rgba(11, 99, 211, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    border-color: rgba(11, 99, 211, 0.2);
+}
+
+.faq-item[open] {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, rgba(11, 99, 211, 0.03), transparent);
+}
+
+.faq-question {
+    font-weight: 600;
+    color: var(--dark);
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+}
+
+.faq-question::-webkit-details-marker { display: none; }
+
+.faq-question::after {
+    content: '+';
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.faq-item[open] .faq-question::after { content: '−'; }
+
+.faq-answer {
+    color: var(--muted);
+    padding: 0 1rem 0.8rem;
+    line-height: 1.5;
+    font-size: 0.82rem;
+}
+
+/* ===== SIDEBAR FORM ===== */
+.sidebar-form {
+    background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(240,247,255,0.98));
+    border: 2px solid rgba(11, 99, 211, 0.1);
+    border-radius: 20px;
+    padding: 1.5rem;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 15px 50px rgba(11, 99, 211, 0.08);
+}
+
+.form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.form-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.form-subtitle {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+}
+
+.badge-free {
+    background: linear-gradient(135deg, var(--accent-orange), #dc4b12);
+    color: white;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(235, 98, 34, 0.3);
+}
+
+.form-input {
+    width: 100%;
+    border: 2px solid rgba(11, 99, 211, 0.12);
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(11, 99, 211, 0.1);
+}
+
+.form-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.35rem;
+}
+
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-orange) 0%, #dc4b12 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.85rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(235, 98, 34, 0.3);
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(235, 98, 34, 0.4);
+}
+
+/* Counselor Card */
+.counselor-card {
+    background: white;
+    border: 2px solid rgba(11, 99, 211, 0.08);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.counselor-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(11, 99, 211, 0.06);
+}
+
+.counselor-item:last-child { border-bottom: none; }
+
+.counselor-name {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.88rem;
+}
+
+.counselor-role {
+    font-size: 0.72rem;
+    color: var(--muted);
+}
+
+.counselor-links a {
+    color: var(--primary);
+    font-size: 0.8rem;
+    text-decoration: none;
+    margin-left: 0.5rem;
+}
+
+.counselor-links a:hover {
+    text-decoration: underline;
+}
+
+/* Success Modal Animation */
+.animate-fade-in {
+    animation: fadeIn 0.35s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.6s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .hero-title { font-size: 2rem; }
+    
+    .testimonial-faq-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .destinations-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .check-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .country-details {
+        flex-direction: column;
+    }
+    
+    .country-image {
+        width: 100%;
+        height: 150px;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-section { padding: 2rem 1.25rem; }
+    .hero-title { font-size: 1.65rem; }
+    .hero-subtitle { font-size: 0.9rem; }
+    
+    .country-btn { padding: 0.5rem 1rem; font-size: 0.82rem; }
+    
+    .hero-stats { gap: 0.75rem; }
+    .hero-stat { min-width: 100px; padding: 0.6rem 1rem; }
+    .hero-stat-value { font-size: 1.25rem; }
+    
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .stat-value { font-size: 1.5rem; }
+    
+    .destinations-grid { grid-template-columns: repeat(3, 1fr); }
+    
+    .sidebar-form { position: relative; top: 0; margin-top: 1rem; }
+    
+    .float-icon, .globe-float, .cap-float, .plane-float, .pulse-ring, .dotted-path {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title { font-size: 1.5rem; }
+    .section-card { padding: 1.25rem; }
+    .feature-card { padding: 1.25rem; }
+    .stat-card { padding: 1rem; }
+    .stat-value { font-size: 1.35rem; }
+}
+</style>
+
+
+
+<br><br>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Animated Background Elements -->
+<div class="float-icon"><i class="fas fa-book-open"></i></div>
+<div class="float-icon"><i class="fas fa-passport"></i></div>
+<div class="float-icon"><i class="fas fa-university"></i></div>
+<div class="float-icon"><i class="fas fa-plane-departure"></i></div>
+<div class="float-icon"><i class="fas fa-graduation-cap"></i></div>
+
+<div class="globe-float"></div>
+<div class="globe-float"></div>
+
+<div class="cap-float">🎓</div>
+<div class="cap-float">🎓</div>
+
+<div class="plane-float">✈️</div>
+
+<div class="pulse-ring"></div>
+<div class="pulse-ring"></div>
+
+<div class="dotted-path"></div>
+<div class="dotted-path"></div>
+
+<!-- Main Wrapper -->
+<div class="main-wrapper">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section reveal">
+        <div class="hero-badge">
+            <i class="fas fa-star"></i>
+            Trusted by 5000+ Students Worldwide
+        </div>
+        
+        <h1 class="hero-title">🎓 Your Gateway to Global Education</h1>
+        
+        <p class="hero-subtitle">
+            Expert guidance for study visas to top destinations. From university selection to visa approval — we make your dream of studying abroad a reality.
+        </p>
+        
+        <!-- Country Selector Buttons -->
+        <div class="country-buttons">
+            <button class="country-btn active" data-country="canada">
+                <span>🇨🇦</span> Canada
+            </button>
+            <button class="country-btn" data-country="uk">
+                <span>🇬🇧</span> UK
+            </button>
+            <button class="country-btn" data-country="usa">
+                <span>🇺🇸</span> USA
+            </button>
+            <button class="country-btn" data-country="australia">
+                <span>🇦🇺</span> Australia
+            </button>
+            <button class="country-btn" data-country="germany">
+                <span>🇩🇪</span> Germany
+            </button>
+            <button class="country-btn" data-country="newzealand">
+                <span>🇳🇿</span> New Zealand
+            </button>
+        </div>
+        
+        <a href="#consultation-form" class="hero-cta">
+            <i class="fas fa-paper-plane"></i>
+            Get Free Consultation
+        </a>
+        
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value">98%</div>
+                <div class="hero-stat-label">Visa Success</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">5200+</div>
+                <div class="hero-stat-label">Students Placed</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">150+</div>
+                <div class="hero-stat-label">Partner Universities</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">12+</div>
+                <div class="hero-stat-label">Years Experience</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT GRID ===== -->
+    <div class="grid lg:grid-cols-3 gap-6">
+        
+        <!-- Left Content (2/3) -->
+        <div class="lg:col-span-2 space-y-5">
+            
+            <!-- Country Details Card -->
+            <section class="section-card reveal" id="country-details">
+                <h2 class="section-title"><i class="fas fa-globe-americas"></i> <span id="country-title">Study in Canada</span></h2>
+                
+                <div class="country-details">
+                    <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?w=300" 
+                         alt="Country" class="country-image" id="country-img">
+                    
+                    <div>
+                        <p class="country-desc" id="country-desc">
+                            Canada offers world-class education with affordable tuition fees and excellent post-study work opportunities. With its welcoming immigration policies, it's the top choice for international students.
+                        </p>
+                        
+                        <ul class="check-list" id="country-bullets">
+                            <li><i class="fas fa-check-circle"></i> 3-year Post-Graduate Work Permit</li>
+                            <li><i class="fas fa-check-circle"></i> Part-time work allowed during studies</li>
+                            <li><i class="fas fa-check-circle"></i> Pathway to Permanent Residency</li>
+                            <li><i class="fas fa-check-circle"></i> High quality of life & safety</li>
+                            <li><i class="fas fa-check-circle"></i> Multicultural environment</li>
+                            <li><i class="fas fa-check-circle"></i> Affordable healthcare access</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Grid -->
+            <section class="reveal">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #0b63d3, #3b82f6);">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="feature-title">Fast-Track Processing</h3>
+                        <p class="feature-text">Priority visa processing with 95% approval rate within 4-6 weeks.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">98% Visa Success</h3>
+                        <p class="feature-text">Industry-leading approval rates with expert documentation support.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="feature-title">End-to-End Support</h3>
+                        <p class="feature-text">From university selection to airport pickup — we've got you covered.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Destinations -->
+            <section class="section-card reveal">
+                <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> Popular Destinations</h2>
+                
+                <div class="destinations-grid">
+                    <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?w=200" alt="Canada" class="destination-img" title="Canada">
+                    <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=200" alt="UK" class="destination-img" title="United Kingdom">
+                    <img src="https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=200" alt="USA" class="destination-img" title="United States">
+                    <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=200" alt="Australia" class="destination-img" title="Australia">
+                    <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=200" alt="Germany" class="destination-img" title="Germany">
+                    <img src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=200" alt="New Zealand" class="destination-img" title="New Zealand">
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="reveal">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Visa Success Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">5200+</div>
+                        <div class="stat-label">Students Placed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">150+</div>
+                        <div class="stat-label">Partner Universities</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Support Available</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Right Sidebar (1/3) -->
+        <div class="space-y-4">
+            
+            <!-- Consultation Form -->
+            <div class="sidebar-form reveal" id="consultation-form">
+                <div class="form-header">
+                    <div>
+                        <h3 class="form-title">Free Consultation</h3>
+                        <p class="form-subtitle">Get expert guidance today</p>
+                    </div>
+                    <span class="badge-free">FREE</span>
+                </div>
+                
+                <form method="POST" action="/studyvisaform/" id="visaForm" class="space-y-3">
+                    {% csrf_token %}
+                    
+                    <div>
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" name="name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" name="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" name="phone" class="form-input" placeholder="+91 98765 43210" required>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Preferred Country *</label>
+                        <select name="country" class="form-input" required>
+                            <option value="">Select Country</option>
+                            <option value="Canada">🇨🇦 Canada</option>
+                            <option value="UK">🇬🇧 United Kingdom</option>
+                            <option value="USA">🇺🇸 United States</option>
+                            <option value="Australia">🇦🇺 Australia</option>
+                            <option value="Germany">🇩🇪 Germany</option>
+                            <option value="New Zealand">🇳🇿 New Zealand</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Education Level *</label>
+                        <select name="education" class="form-input" required>
+                            <option value="">Select Level</option>
+                            <option value="Bachelors">Bachelor's Degree</option>
+                            <option value="Masters">Master's Degree</option>
+                            <option value="PhD">PhD / Doctorate</option>
+                            <option value="Diploma">Diploma / Certificate</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Intake Preference</label>
+                        <select name="intake" class="form-input">
+                            <option value="">Select Intake</option>
+                            <option value="Fall 2025">Fall 2025 (Sep)</option>
+                            <option value="Winter 2026">Winter 2026 (Jan)</option>
+                            <option value="Spring 2026">Spring 2026 (May)</option>
+                            <option value="Fall 2026">Fall 2026 (Sep)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="form-label">Message (Optional)</label>
+                        <textarea name="message" class="form-input" rows="3" placeholder="Tell us about your study plans..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        Get Free Assessment
+                    </button>
+                    
+                    <p style="font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 0.5rem;">
+                        <i class="fas fa-lock"></i> Your information is 100% secure
+                    </p>
+                </form>
+                
+                <!-- Counselor Contacts -->
+                <div class="counselor-card">
+                    <p style="font-size: 0.78rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem;">
+                        <i class="fas fa-headset" style="color: var(--primary);"></i> Talk to Our Experts
+                    </p>
+                    
+                    <div class="counselor-item">
+                        <div>
+                            <div class="counselor-name">Priya Sharma</div>
+                            <div class="counselor-role">Senior Visa Consultant</div>
+                        </div>
+                        <div class="counselor-links">
+                            <a href="tel:+919876543210"><i class="fas fa-phone"></i></a>
+                            <a href="https://wa.me/919876543210"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="counselor-item">
+                        <div>
+                            <div class="counselor-name">Rahul Verma</div>
+                            <div class="counselor-role">Canada Specialist</div>
+                        </div>
+                        <div class="counselor-links">
+                            <a href="tel:+919876543211"><i class="fas fa-phone"></i></a>
+                            <a href="https://wa.me/919876543211"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links Card -->
+            <div class="section-card reveal" style="padding: 1.25rem;">
+                <h3 style="font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.75rem;">
+                    <i class="fas fa-link" style="color: var(--primary);"></i> Quick Resources
+                </h3>
+                
+                <div class="space-y-2">
+                    <a href="#" class="resource-link" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem; background: rgba(11,99,211,0.04); border-radius: 8px; text-decoration: none; transition: all 0.3s ease;">
+                        <i class="fas fa-file-pdf" style="color: #ef4444;"></i>
+                        <span style="font-size: 0.85rem; color: var(--dark);">Visa Checklist PDF</span>
+                    </a>
+                    <a href="#" class="resource-link" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem; background: rgba(11,99,211,0.04); border-radius: 8px; text-decoration: none; transition: all 0.3s ease;">
+                        <i class="fas fa-calculator" style="color: var(--primary);"></i>
+                        <span style="font-size: 0.85rem; color: var(--dark);">Cost Calculator</span>
+                    </a>
+                    <a href="#" class="resource-link" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem; background: rgba(11,99,211,0.04); border-radius: 8px; text-decoration: none; transition: all 0.3s ease;">
+                        <i class="fas fa-university" style="color: var(--success);"></i>
+                        <span style="font-size: 0.85rem; color: var(--dark);">University Finder</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== TESTIMONIALS & FAQ - FULL WIDTH ===== -->
+    <section class="testimonial-faq-section reveal">
+        <div class="testimonial-faq-grid">
+            
+            <!-- Left: Testimonials -->
+            <div class="tf-column">
+                <h2 class="section-title"><i class="fas fa-quote-left"></i> What Students Say</h2>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Got my Canada study permit in just 5 weeks! The team guided me through every step perfectly."</p>
+                        <p class="testimonial-author">— Ankit Sharma, University of Toronto</p>
+                    </div>
+                    
+                    <div class="testimonial-card" style="border-left-color: rgba(245, 158, 11, 0.4);">
+                        <p class="testimonial-text">"Best decision ever! Now pursuing my Masters at University of Melbourne with their help."</p>
+                        <p class="testimonial-author">— Priya Patel, Melbourne University</p>
+                    </div>
+                    
+                    <div class="testimonial-card" style="border-left-color: rgba(16, 185, 129, 0.4);">
+                        <p class="testimonial-text">"They made the UK visa process so simple. Highly recommend their services to everyone!"</p>
+                        <p class="testimonial-author">— Rahul Mehta, University of Manchester</p>
+                    </div>
+                    
+                    <div class="testimonial-card" style="border-left-color: rgba(139, 92, 246, 0.4);">
+                        <p class="testimonial-text">"From SOP writing to visa interview prep — they covered everything. Now in Germany!"</p>
+                        <p class="testimonial-author">— Sneha Gupta, TU Munich</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right: FAQ -->
+            <div class="tf-column">
+                <h2 class="section-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+                
+                <div class="faq-grid">
+                    <details class="faq-item">
+                        <summary class="faq-question">What documents are required for a study visa?</summary>
+                        <div class="faq-answer">You'll need passport, admission letter, financial proof, SOP, academic transcripts, language test scores (IELTS/TOEFL), and medical certificate.</div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">How long does visa processing take?</summary>
+                        <div class="faq-answer">Processing time varies: Canada 4-8 weeks, UK 3-4 weeks, USA 2-4 weeks, Australia 4-6 weeks. Express processing available.</div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">Can I work while studying abroad?</summary>
+                        <div class="faq-answer">Yes! Most countries allow 20 hours/week during term and full-time during breaks. Canada, Australia & UK have excellent work policies.</div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">What is the total cost of studying abroad?</summary>
+                        <div class="faq-answer">Costs vary by country: Canada ₹15-25L/year, UK ₹18-30L/year, USA ₹25-50L/year, Germany ₹5-10L/year (mostly free tuition).</div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">Do you help with education loans?</summary>
+                        <div class="faq-answer">Yes! We have partnerships with 50+ banks & NBFCs offering loans up to 100% of tuition with competitive interest rates.</div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">What if my visa gets rejected?</summary>
+                        <div class="faq-answer">We have 98% success rate, but if rejected, we provide free re-application support after analyzing rejection reasons.</div>
+                    </details>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+</div>
+<!-- END MAIN WRAPPER -->
+
+</div>
+<!-- END MAIN WRAPPER -->
+
+<!-- ===== SUCCESS MODAL ===== -->
+{% if studyvisa %}
+<div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 text-center animate-fade-in relative overflow-hidden">
+        
+        <!-- Decorative Background -->
+        <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: linear-gradient(135deg, rgba(11, 99, 211, 0.1), rgba(16, 185, 129, 0.1)); border-radius: 50%;"></div>
+        <div style="position: absolute; bottom: -30px; left: -30px; width: 100px; height: 100px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(235, 98, 34, 0.1)); border-radius: 50%;"></div>
+        
+        <!-- Success Icon -->
+        <div style="width: 90px; height: 90px; background: linear-gradient(135deg, #10b981, #34d399); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3); animation: successPulse 2s infinite;">
+            <i class="fas fa-check" style="font-size: 2.5rem; color: white;"></i>
+        </div>
+        
+        <h3 style="font-size: 1.75rem; font-weight: 800; color: #0b2546; margin-bottom: 0.75rem;">
+            🎉 Thank You!
+        </h3>
+        
+        <p style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem;">
+            Your consultation request has been submitted successfully. Our visa expert will contact you within <strong style="color: #0b63d3;">24 hours</strong>.
+        </p>
+        
+        <!-- What's Next -->
+        <div style="background: linear-gradient(135deg, rgba(11, 99, 211, 0.05), rgba(16, 185, 129, 0.05)); border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; text-align: left;">
+            <p style="font-weight: 700; color: #0b2546; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                <i class="fas fa-clipboard-list" style="color: #0b63d3;"></i> What happens next?
+            </p>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li style="font-size: 0.85rem; color: #475569; padding: 0.3rem 0; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-check-circle" style="color: #10b981; font-size: 0.75rem;"></i>
+                    Expert reviews your profile
+                </li>
+                <li style="font-size: 0.85rem; color: #475569; padding: 0.3rem 0; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-check-circle" style="color: #10b981; font-size: 0.75rem;"></i>
+                    Personalized consultation call
+                </li>
+                <li style="font-size: 0.85rem; color: #475569; padding: 0.3rem 0; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-check-circle" style="color: #10b981; font-size: 0.75rem;"></i>
+                    University & visa roadmap shared
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Contact Info -->
+        <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+            <a href="tel:+919876543210" style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(11, 99, 211, 0.1); color: #0b63d3; padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease;">
+                <i class="fas fa-phone"></i> Call Now
+            </a>
+            <a href="https://wa.me/919876543210" style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease;">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+        
+        <!-- Close Button -->
+        <button onclick="closeModal()" style="background: linear-gradient(135deg, #0b63d3, #3b82f6); color: white; border: none; padding: 0.85rem 2.5rem; border-radius: 50px; font-weight: 700; font-size: 0.95rem; cursor: pointer; box-shadow: 0 8px 25px rgba(11, 99, 211, 0.3); transition: all 0.3s ease;">
+            <i class="fas fa-thumbs-up mr-2"></i> Got It!
+        </button>
+        
+        <!-- Auto-close timer -->
+        <p style="font-size: 0.72rem; color: #94a3b8; margin-top: 1rem;">
+            This window will close automatically in <span id="countdown">10</span> seconds
+        </p>
+    </div>
+</div>
+
+<style>
+@keyframes successPulse {
+    0%, 100% { box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3); }
+    50% { box-shadow: 0 15px 50px rgba(16, 185, 129, 0.5), 0 0 0 15px rgba(16, 185, 129, 0.1); }
+}
+
+.animate-fade-in {
+    animation: modalFadeIn 0.4s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+</style>
+
+<script>
+// Modal close function
+function closeModal() {
+    const modal = document.getElementById('successModal');
+    if (modal) {
+        modal.style.opacity = '0';
+        modal.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => modal.remove(), 300);
+    }
+}
+
+// Auto-close countdown
+let countdown = 10;
+const countdownEl = document.getElementById('countdown');
+const countdownInterval = setInterval(() => {
+    countdown--;
+    if (countdownEl) countdownEl.textContent = countdown;
+    if (countdown <= 0) {
+        clearInterval(countdownInterval);
+        closeModal();
+    }
+}, 1000);
+
+// Close on outside click
+document.getElementById('successModal')?.addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// Close on Escape key
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+});
+</script>
+{% endif %}
+
+<!-- ===== MAIN JAVASCRIPT ===== -->
+<script>
+// ===== SCROLL PROGRESS BAR =====
+window.addEventListener('scroll', () => {
+    const scrollProgress = document.getElementById('scrollProgress');
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    if (scrollProgress) {
+        scrollProgress.style.width = scrollPercent + '%';
+    }
+});
+
+// ===== REVEAL ON SCROLL =====
+function revealOnScroll() {
+    const reveals = document.querySelectorAll('.reveal');
+    reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 120;
+        
+        if (elementTop < windowHeight - revealPoint) {
+            el.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+// ===== COUNTRY DATA =====
+const countryData = {
+    canada: {
+        title: "Study in Canada 🇨🇦",
+        image: "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=400",
+        desc: "Canada offers world-class education with affordable tuition fees and excellent post-study work opportunities. With its welcoming immigration policies, it's the top choice for international students.",
+        bullets: [
+            "3-year Post-Graduate Work Permit",
+            "Part-time work allowed during studies",
+            "Pathway to Permanent Residency",
+            "High quality of life & safety",
+            "Multicultural environment",
+            "Affordable healthcare access"
+        ]
+    },
+    uk: {
+        title: "Study in United Kingdom 🇬🇧",
+        image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400",
+        desc: "The UK is home to some of the world's oldest and most prestigious universities. With shorter course durations and globally recognized degrees, it's a smart investment in your future.",
+        bullets: [
+            "1-year Masters programs available",
+            "2-year Graduate Route visa",
+            "World-renowned universities",
+            "Strong industry connections",
+            "Rich cultural experience",
+            "English-speaking environment"
+        ]
+    },
+    usa: {
+        title: "Study in United States 🇺🇸",
+        image: "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=400",
+        desc: "The USA hosts the world's top-ranked universities and offers unmatched research opportunities. With diverse programs and OPT work options, it's the land of opportunities.",
+        bullets: [
+            "OPT work authorization (1-3 years)",
+            "World's top-ranked universities",
+            "Extensive scholarship options",
+            "Cutting-edge research facilities",
+            "Diverse campus culture",
+            "Strong alumni networks"
+        ]
+    },
+    australia: {
+        title: "Study in Australia 🇦🇺",
+        image: "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=400",
+        desc: "Australia combines excellent education with an amazing lifestyle. With post-study work rights and pathways to PR, it's a popular choice for Indian students.",
+        bullets: [
+            "2-4 year post-study work visa",
+            "High quality of life",
+            "Part-time work rights (48 hrs/fortnight)",
+            "Beautiful weather & lifestyle",
+            "Strong economy & job market",
+            "Pathway to Permanent Residency"
+        ]
+    },
+    germany: {
+        title: "Study in Germany 🇩🇪",
+        image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400",
+        desc: "Germany offers tuition-free education at public universities with excellent engineering and technical programs. It's the most affordable option for quality education.",
+        bullets: [
+            "Free tuition at public universities",
+            "18-month job seeker visa",
+            "Strong engineering programs",
+            "Heart of Europe location",
+            "Low cost of living",
+            "Growing English-taught programs"
+        ]
+    },
+    newzealand: {
+        title: "Study in New Zealand 🇳🇿",
+        image: "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=400",
+        desc: "New Zealand offers a safe, friendly environment with world-class education. With post-study work options and beautiful landscapes, it's perfect for a balanced student life.",
+        bullets: [
+            "3-year post-study work visa",
+            "Safe & welcoming environment",
+            "High quality education system",
+            "Beautiful natural landscapes",
+            "Work while studying (20 hrs/week)",
+            "Pathway to residency"
+        ]
+    }
+};
+
+// ===== COUNTRY SWITCHER =====
+document.querySelectorAll('.country-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        // Remove active class from all buttons
+        document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Get country data
+        const country = this.dataset.country;
+        const data = countryData[country];
+        
+        if (data) {
+            // Update content with animation
+            const detailsSection = document.getElementById('country-details');
+            detailsSection.style.opacity = '0';
+            detailsSection.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                document.getElementById('country-title').textContent = data.title;
+                document.getElementById('country-img').src = data.image;
+                document.getElementById('country-desc').textContent = data.desc;
+                
+                // Update bullets
+                const bulletsList = document.getElementById('country-bullets');
+                bulletsList.innerHTML = data.bullets.map(bullet => 
+                    `<li><i class="fas fa-check-circle"></i> ${bullet}</li>`
+                ).join('');
+                
+                // Animate back
+                detailsSection.style.opacity = '1';
+                detailsSection.style.transform = 'translateY(0)';
+            }, 200);
+        }
+    });
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// ===== FORM VALIDATION =====
+document.getElementById('visaForm')?.addEventListener('submit', function(e) {
+    const name = this.querySelector('input[name="name"]').value.trim();
+    const email = this.querySelector('input[name="email"]').value.trim();
+    const phone = this.querySelector('input[name="phone"]').value.trim();
+    const country = this.querySelector('select[name="country"]').value;
+    const education = this.querySelector('select[name="education"]').value;
+    
+    if (!name || !email || !phone || !country || !education) {
+        e.preventDefault();
+        alert('Please fill in all required fields.');
+        return false;
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        e.preventDefault();
+        alert('Please enter a valid email address.');
+        return false;
+    }
+    
+    // Phone validation (at least 10 digits)
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (phoneDigits.length < 10) {
+        e.preventDefault();
+        alert('Please enter a valid phone number.');
+        return false;
+    }
+    
+    // Show loading state
+    const submitBtn = this.querySelector('.submit-btn');
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Submitting...';
+    submitBtn.disabled = true;
+});
+
+// ===== RESOURCE LINKS HOVER =====
+document.querySelectorAll('.resource-link').forEach(link => {
+    link.addEventListener('mouseenter', function() {
+        this.style.background = 'rgba(11,99,211,0.08)';
+        this.style.transform = 'translateX(5px)';
+    });
+    link.addEventListener('mouseleave', function() {
+        this.style.background = 'rgba(11,99,211,0.04)';
+        this.style.transform = 'translateX(0)';
+    });
+});
+
+// ===== DESTINATION IMAGES CLICK =====
+const destinationCountries = ['canada', 'uk', 'usa', 'australia', 'germany', 'newzealand'];
+document.querySelectorAll('.destination-img').forEach((img, index) => {
+    img.addEventListener('click', function() {
+        const countryBtn = document.querySelector(`[data-country="${destinationCountries[index]}"]`);
+        if (countryBtn) {
+            countryBtn.click();
+            document.getElementById('country-details').scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
+
+// ===== INITIAL LOAD =====
+document.addEventListener('DOMContentLoaded', function() {
+    // Trigger initial reveal
+    setTimeout(revealOnScroll, 100);
+    
+    // Add transition to country details
+    const detailsSection = document.getElementById('country-details');
+    if (detailsSection) {
+        detailsSection.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+    }
+});
+</script>
+
+{% endblock %}

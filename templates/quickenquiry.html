@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %} 
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Information</title>
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<style>
+    
+/* Section wrapper */
+.contact-section {
+  background: #fff9f5ff;
+  padding: 60px 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Container */
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Left content */
+.contact-left {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contact-left h2 {
+  font-size: 28px;
+  color: #0d3b66;
+  margin-bottom: 15px;
+  line-height: 1.3;
+}
+
+.contact-left h2 span {
+  font-size: 34px;
+  font-weight: bold;
+  display: block;
+  margin-top: 5px;
+}
+
+.contact-left p {
+  color: #444;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.contact-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #0d3b66;
+  border-radius: 50%;
+  color: #0d3b66;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.contact-socials a:hover {
+  background: #0d3b66;
+  color: #fff;
+}
+
+/* Right form */
+.contact-right {
+  flex: 1;
+  min-width: 320px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.form-row input,
+.form-row select {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.contact-form textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+  resize: none;
+}
+
+.contact-btn {
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 1px solid #ea0808ff;
+  background: transparent;
+  color:  #ea0808ff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  background: #ea0808ff;
+  color: #fff;
+}
+
+
+
+/* Overlay */
+.success-popup {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); /* semi-transparent background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Card */
+.success-card {
+  background: linear-gradient(135deg, #72400fff, #dd7208ff);
+  color: #fff;
+  padding: 30px 40px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  animation: popIn 0.5s ease;
+  position: relative;
+}
+
+/* Icon */
+.success-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+  animation: bounce 1s ease;
+}
+
+/* Title */
+.success-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* Text */
+.success-text {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes popIn {
+  0% {transform: scale(0.6); opacity: 0;}
+  100% {transform: scale(1); opacity: 1;}
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+  40% {transform: translateY(-15px);}
+  60% {transform: translateY(-8px);}
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .success-card {
+    padding: 20px 25px;
+  }
+  .success-title {
+    font-size: 20px;
+  }
+  .success-text {
+    font-size: 14px;
+  }
+  .success-icon {
+    font-size: 40px;
+  }
+}
+
+
+</style>
+</head>
+
+<section style="margin-top:120px" class="contact-section">
+  <div class="contact-container">
+    <!-- Left Side -->
+    <div class="contact-left">
+      <h2>Do You Have Any Question?<br>
+        <span>Feel Free To Contact With Us</span>
+      </h2>
+      <p>
+        if you have any question or queries, our expert team will always be happy to help. 
+        Feel free to contact us through this form, and we will be sure to get back to you 
+        as soon as possible.
+      </p>
+      <div class="contact-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="contact-right">
+      <form class="contact-form" method="POST" action="{% url 'enquiry' %}">
+        {% csrf_token %}  
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+        </div>
+        <div class="form-row">
+          <input type="text" name="contact" placeholder="Contact Number" required>
+          <select name="quiry">
+            <option>Select Query</option>
+            <option>Study Visa</option>
+            <option>Immigration</option>
+            <option>IELTS/PTE Coaching</option>
+          </select>
+        </div>
+        <textarea name="message" rows="4" placeholder="Message" required></textarea>
+        <button type="submit" class="contact-btn">Submit Request !</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+{% if success %}
+<!-- Fancy Success Popup -->
+<div id="success-popup" class="success-popup">
+  <div class="success-card">
+    <div class="success-icon">✅</div>
+    <h3 class="success-title">Thank You!</h3>
+    <p class="success-text">We have received your enquiry. Our team will contact you soon.</p>
+  </div>
+</div>
+
+<script>
+  // Auto-hide and redirect after 3 seconds
+  setTimeout(function() {
+    document.getElementById('success-popup').style.display = 'none';
+    window.location.href = '/';
+  }, 3000);
+</script>
+{% endif %}
+
+
+
+{% endblock  %}

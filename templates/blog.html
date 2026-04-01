@@ -1,0 +1,669 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+<style>
+  * { 
+    font-family: 'Lexend', sans-serif;
+    line-height: 1.6;
+  }
+  
+  /* Improved Typography */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  
+  p, span, a, li {
+    line-height: 1.7;
+  }
+  
+  /* Smooth Animations */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .animate-slide-down { animation: slideDown 0.4s ease-out; }
+  .animate-fade-in { animation: fadeIn 0.6s ease-out; }
+  .animate-scale-in { animation: scaleIn 0.5s ease-out; }
+  
+  /* Glass Card Effect */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Active Filter Style */
+  .filter-active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    transform: scale(1.05);
+  }
+
+  /* Card Hover Shimmer Effect */
+  .card-hover-effect {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-hover-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .card-hover-effect:hover::before {
+    left: 100%;
+  }
+
+  /* Search Glow Effect */
+  .search-glow:focus-within {
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  }
+
+  /* Line Clamp Utilities */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Mobile Responsive Touch Targets - Minimum 44px for better UX */
+  @media (max-width: 768px) {
+    button, a {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    
+    .filter-pill {
+      padding: 0.625rem 1rem;
+      font-size: 0.875rem;
+    }
+    
+    /* Better text sizes for mobile */
+    h1 {
+      font-size: 2rem !important;
+      line-height: 1.2 !important;
+    }
+    
+    h2 {
+      font-size: 1.5rem !important;
+    }
+    
+    h3 {
+      font-size: 1.25rem !important;
+    }
+    
+    p, span {
+      font-size: 0.9375rem;
+    }
+    
+    /* Horizontal scroll for filter pills */
+    #filterContainer {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      flex-wrap: nowrap;
+    }
+    
+    #filterContainer::-webkit-scrollbar {
+      display: none;
+    }
+    
+    /* Stack stats vertically on small screens */
+    .stats-container {
+      flex-direction: column;
+      width: 100%;
+    }
+    
+    .glass-card {
+      width: 100%;
+    }
+  }
+
+  /* Tablet Responsive */
+  @media (min-width: 769px) and (max-width: 1024px) {
+    h1 {
+      font-size: 2.5rem !important;
+    }
+  }
+</style>
+
+<!-- Compact Hero Section -->
+<section class="relative pt-20 sm:pt-24 pb-8 sm:pb-12 px-4">
+  <div class="max-w-7xl mx-auto">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 text-xs sm:text-sm text-gray-600 mb-4 sm:mb-6 animate-slide-down">
+      <a href="/" class="hover:text-indigo-600 transition">Home</a>
+      <i class="fas fa-chevron-right text-xs"></i>
+      <span class="text-gray-900 font-semibold">Immigration Guides</span>
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-6 sm:mb-8">
+      <div class="flex-1 animate-fade-in w-full">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-2 sm:mb-3 font-display">
+          Immigration <span class="gradient-text">Intelligence</span>
+        </h1>
+        <p class="text-base sm:text-lg text-gray-600 max-w-2xl">
+          Expert-curated visa guides, requirements, and immigration resources
+        </p>
+      </div>
+
+      <!-- Quick Stats - Mobile Responsive -->
+      <div class="flex flex-row sm:flex-row gap-3 sm:gap-4 animate-scale-in w-full lg:w-auto stats-container">
+        <div class="text-center px-3 sm:px-4 py-2 sm:py-3 glass-card rounded-xl flex-1 sm:flex-initial">
+          <div class="text-xl sm:text-2xl font-bold gradient-text">500+</div>
+          <div class="text-xs text-gray-600">Guides</div>
+        </div>
+        <div class="text-center px-3 sm:px-4 py-2 sm:py-3 glass-card rounded-xl flex-1 sm:flex-initial">
+          <div class="text-xl sm:text-2xl font-bold gradient-text">50+</div>
+          <div class="text-xs text-gray-600">Countries</div>
+        </div>
+        <div class="text-center px-3 sm:px-4 py-2 sm:py-3 glass-card rounded-xl flex-1 sm:flex-initial">
+          <div class="text-xl sm:text-2xl font-bold gradient-text">98%</div>
+          <div class="text-xs text-gray-600">Success</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Advanced Search & Filter Bar -->
+    <div class="bg-white rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 mb-6 sm:mb-8 animate-slide-down">
+      <div class="flex flex-col lg:flex-row gap-3 sm:gap-4">
+        <!-- Search Input -->
+        <div class="flex-1 relative search-glow transition-shadow rounded-xl">
+          <i class="fas fa-search absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm sm:text-base"></i>
+          <input 
+            id="searchInput" 
+            type="search" 
+            placeholder="Search visa guides..." 
+            class="w-full pl-10 sm:pl-12 pr-4 py-3 sm:py-3 text-sm sm:text-base border-2 border-gray-200 rounded-xl focus:border-indigo-500 focus:outline-none transition"
+          >
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="flex gap-2 sm:gap-2">
+          <button class="flex-1 sm:flex-initial px-4 sm:px-5 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm sm:text-base font-semibold rounded-xl hover:shadow-lg transition hover-lift">
+            <i class="fas fa-filter mr-1 sm:mr-2"></i><span class="hidden sm:inline">Filters</span><span class="sm:hidden">Filter</span>
+          </button>
+          <button class="flex-1 sm:flex-initial px-4 sm:px-5 py-3 border-2 border-gray-200 text-gray-700 text-sm sm:text-base font-semibold rounded-xl hover:border-indigo-500 hover:text-indigo-600 transition">
+            <i class="fas fa-sort mr-1 sm:mr-2"></i><span class="hidden sm:inline">Sort</span><span class="sm:hidden">Sort</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Pills - Horizontal Scroll on Mobile -->
+      <div id="filterContainer" class="flex gap-2 mt-3 sm:mt-4 overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap">
+        <button class="filter-pill filter-active px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex-shrink-0" data-filter="all">
+          All Visas
+        </button>
+        <button class="filter-pill px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-200 transition-all whitespace-nowrap flex-shrink-0" data-filter="student">
+          <i class="fas fa-graduation-cap mr-1"></i>Student
+        </button>
+        <button class="filter-pill px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-200 transition-all whitespace-nowrap flex-shrink-0" data-filter="work">
+          <i class="fas fa-briefcase mr-1"></i>Work
+        </button>
+        <button class="filter-pill px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-200 transition-all whitespace-nowrap flex-shrink-0" data-filter="family">
+          <i class="fas fa-users mr-1"></i>Family
+        </button>
+        <button class="filter-pill px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-200 transition-all whitespace-nowrap flex-shrink-0" data-filter="business">
+          <i class="fas fa-building mr-1"></i>Business
+        </button>
+        <button class="filter-pill px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-200 transition-all whitespace-nowrap flex-shrink-0" data-filter="tourist">
+          <i class="fas fa-plane mr-1"></i>Tourist
+        </button>
+        <button class="filter-pill px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-200 transition-all whitespace-nowrap flex-shrink-0" data-filter="permanent">
+          <i class="fas fa-home mr-1"></i>Permanent
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Article -->
+{% if mainblogData %}
+{% with featured=mainblogData.0 %}
+<section class="px-4 pb-6 sm:pb-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center gap-2 mb-3 sm:mb-4">
+      <div class="w-1 h-5 sm:h-6 bg-gradient-to-b from-indigo-600 to-purple-600 rounded-full"></div>
+      <h2 class="text-lg sm:text-xl font-bold text-gray-900">Featured Guide</h2>
+    </div>
+
+    <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl overflow-hidden hover-lift card-hover-effect">
+      <div class="grid md:grid-cols-5 gap-0">
+        <!-- Image -->
+        <div class="md:col-span-2 relative h-48 sm:h-64 md:h-auto min-h-[200px] md:min-h-[280px]">
+          <img src="{{ featured.main_blog_img.url }}" alt="{{ featured.main_blog_title }}" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+          <div class="absolute top-3 sm:top-4 left-3 sm:left-4">
+            <span class="px-2 sm:px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full shadow-lg">
+              🔥 TRENDING
+            </span>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="md:col-span-3 p-4 sm:p-6 lg:p-8">
+          <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-500 mb-2 sm:mb-3 flex-wrap">
+            <span class="flex items-center gap-1">
+              <i class="fas fa-user-circle text-indigo-600"></i>
+              <span class="hidden sm:inline">{{ featured.author_name|default:"Expert Team" }}</span>
+              <span class="sm:hidden">Expert</span>
+            </span>
+            <span class="hidden sm:inline">•</span>
+            <span class="flex items-center gap-1">
+              <i class="far fa-calendar"></i>
+              {{ featured.main_blog_date }}
+            </span>
+            <span class="hidden sm:inline">•</span>
+            <span class="flex items-center gap-1">
+              <i class="far fa-clock"></i>
+              8 min
+            </span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-2 sm:mb-3 line-clamp-2">
+            {{ featured.main_blog_title }}
+          </h3>
+
+          <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
+            {{ featured.main_blog_desc|striptags|truncatechars:200 }}
+          </p>
+
+          <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4 flex-wrap">
+            <span class="px-2 sm:px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-lg">
+              <i class="fas fa-clock mr-1"></i>4-12 weeks
+            </span>
+            <span class="px-2 sm:px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-lg">
+              <i class="fas fa-file-alt mr-1"></i>15-20 docs
+            </span>
+            <span class="px-2 sm:px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-lg">
+              <i class="fas fa-dollar-sign mr-1"></i>Variable
+            </span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+            <a href="#" class="px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm sm:text-base font-semibold rounded-xl hover:shadow-lg transition hover-lift text-center">
+              <span class="hidden sm:inline">Read Complete Guide</span>
+              <span class="sm:hidden">Read Guide</span>
+              <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+            <button class="px-4 py-2.5 sm:py-3 border-2 border-gray-200 text-gray-700 text-sm sm:text-base rounded-xl hover:border-indigo-500 transition">
+              <i class="far fa-bookmark"></i>
+              <span class="ml-2 sm:hidden">Save</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endwith %}
+{% endif %}
+
+<!-- Main Content Grid -->
+<section class="px-4 py-6 sm:py-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-4 gap-6">
+      <!-- Articles Grid -->
+      <div class="lg:col-span-3">
+        <!-- Results Header -->
+        <div class="flex items-center justify-between mb-4 sm:mb-5">
+          <div class="flex items-center gap-2">
+            <div class="w-1 h-5 sm:h-6 bg-gradient-to-b from-indigo-600 to-purple-600 rounded-full"></div>
+            <h2 class="text-lg sm:text-xl font-bold text-gray-900">All Guides</h2>
+            <span id="resultCount" class="text-xs sm:text-sm text-gray-500">(<span id="count">{{ blogData|length }}</span> found)</span>
+          </div>
+        </div>
+
+        <!-- Articles Grid -->
+        <div id="articlesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          {% for b in blogData %}
+          <article class="article-card bg-white rounded-xl shadow-lg overflow-hidden hover-lift card-hover-effect group" 
+                   data-title="{{ b.blogs_title|lower }}"
+                   data-content="{{ b.blogs_mini_desc|striptags|lower }}">
+            
+            <!-- Image -->
+            <div class="relative h-40 sm:h-48 overflow-hidden">
+              <img src="{{ b.blogs_img.url }}" alt="{{ b.blogs_title }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              
+              <!-- Category Badge -->
+              <div class="absolute top-2 sm:top-3 left-2 sm:left-3">
+                <span class="px-2 sm:px-3 py-1 bg-white/90 backdrop-blur-sm text-gray-900 text-xs font-bold rounded-lg shadow-lg">
+                  {{ b.blogs_area }}
+                </span>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="absolute top-2 sm:top-3 right-2 sm:right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <button class="w-8 h-8 sm:w-9 sm:h-9 bg-white/90 backdrop-blur-sm rounded-lg flex items-center justify-center hover:bg-white transition shadow-lg">
+                  <i class="far fa-bookmark text-xs sm:text-sm"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-4 sm:p-5">
+              <!-- Meta -->
+              <div class="flex items-center gap-2 text-xs text-gray-500 mb-2">
+                <span class="flex items-center gap-1">
+                  <i class="far fa-calendar"></i>
+                  {{ b.blogs_date }}
+                </span>
+                <span>•</span>
+                <span>5 min</span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="text-base sm:text-lg font-bold text-gray-900 mb-2 line-clamp-2 group-hover:text-indigo-600 transition">
+                {{ b.blogs_title }}
+              </h3>
+
+              <!-- Excerpt -->
+              <p class="text-xs sm:text-sm text-gray-600 mb-3 line-clamp-2">
+                {{ b.blogs_mini_desc|striptags|truncatechars:100 }}
+              </p>
+
+              <!-- Info Pills -->
+              <div class="flex flex-wrap gap-2 mb-3 sm:mb-4">
+                <span class="px-2 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded">
+                  <i class="fas fa-clock text-[10px]"></i> 4-8 weeks
+                </span>
+                <span class="px-2 py-1 bg-green-50 text-green-700 text-xs font-semibold rounded">
+                  <i class="fas fa-file-alt text-[10px]"></i> 12-15 docs
+                </span>
+              </div>
+
+              <!-- Footer -->
+              <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 sm:w-8 sm:h-8 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                    FN
+                  </div>
+                  <span class="text-xs text-gray-600 hidden sm:inline">Expert Team</span>
+                </div>
+                <a href="#" class="text-indigo-600 font-semibold text-xs sm:text-sm hover:gap-2 flex items-center gap-1 transition-all">
+                  Read <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+          {% empty %}
+          <div class="col-span-full text-center py-8 sm:py-12">
+            <div class="inline-flex flex-col items-center gap-3">
+              <div class="w-12 h-12 sm:w-16 sm:h-16 bg-gray-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-search text-xl sm:text-2xl text-gray-400"></i>
+              </div>
+              <p class="text-base sm:text-lg font-semibold text-gray-900">No guides found</p>
+              <p class="text-xs sm:text-sm text-gray-500">Try adjusting your search or filters</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Load More -->
+        <div class="mt-6 sm:mt-8 text-center">
+          <button id="loadMore" class="w-full sm:w-auto px-6 sm:px-8 py-3 bg-gray-100 text-gray-700 text-sm sm:text-base font-semibold rounded-xl hover:bg-gray-200 transition">
+            Load More Guides <i class="fas fa-chevron-down ml-2"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar - Hidden on mobile, visible on tablet+ -->
+      <aside class="space-y-4 sm:space-y-5 hidden lg:block">
+        <!-- Popular Tags -->
+        <div class="bg-white rounded-xl shadow-lg p-4 sm:p-5">
+          <h4 class="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2">
+            <i class="fas fa-tags text-indigo-600"></i>
+            Popular Topics
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            <a href="#" class="px-3 py-1.5 bg-gray-100 text-gray-700 text-xs font-semibold rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition">#Processing</a>
+            <a href="#" class="px-3 py-1.5 bg-gray-100 text-gray-700 text-xs font-semibold rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition">#Documents</a>
+            <a href="#" class="px-3 py-1.5 bg-gray-100 text-gray-700 text-xs font-semibold rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition">#Fees</a>
+            <a href="#" class="px-3 py-1.5 bg-gray-100 text-gray-700 text-xs font-semibold rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition">#Interview</a>
+            <a href="#" class="px-3 py-1.5 bg-gray-100 text-gray-700 text-xs font-semibold rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition">#Requirements</a>
+            <a href="#" class="px-3 py-1.5 bg-gray-100 text-gray-700 text-xs font-semibold rounded-lg hover:bg-indigo-100 hover:text-indigo-700 transition">#FAQ</a>
+          </div>
+        </div>
+
+        <!-- Trending -->
+        <div class="bg-white rounded-xl shadow-lg p-4 sm:p-5">
+          <h4 class="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4 flex items-center gap-2">
+            <i class="fas fa-fire text-orange-500"></i>
+            Trending Now
+          </h4>
+          <div class="space-y-3">
+            {% for m in mainblogData|slice:"1:4" %}
+            <a href="#" class="flex gap-3 group">
+              <img src="{{ m.main_blog_img.url }}" alt="{{ m.main_blog_title }}" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded-lg flex-shrink-0">
+              <div class="flex-1 min-w-0">
+                <h5 class="text-xs sm:text-sm font-semibold text-gray-900 line-clamp-2 group-hover:text-indigo-600 transition">{{ m.main_blog_title|truncatechars:50 }}</h5>
+                <p class="text-xs text-gray-500 mt-1">{{ m.main_blog_date }}</p>
+              </div>
+            </a>
+            {% empty %}
+            <a href="#" class="flex gap-3 group">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gray-100 rounded-lg flex-shrink-0"></div>
+              <div class="flex-1">
+                <h5 class="text-xs sm:text-sm font-semibold text-gray-900 line-clamp-2">UK Student Visa Complete Guide 2024</h5>
+                <p class="text-xs text-gray-500 mt-1">Dec 10, 2024</p>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl shadow-lg p-4 sm:p-5 text-white">
+          <h4 class="text-base sm:text-lg font-bold mb-2 flex items-center gap-2">
+            <i class="fas fa-envelope"></i>
+            Stay Updated
+          </h4>
+          <p class="text-xs sm:text-sm text-white/90 mb-3 sm:mb-4">Get latest visa policy updates</p>
+          <form class="space-y-2">
+            {% csrf_token %}
+            <input type="email" placeholder="Your email" required class="w-full px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg text-gray-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-white/50">
+            <button class="w-full px-3 sm:px-4 py-2 sm:py-2.5 bg-white text-indigo-600 font-semibold rounded-lg hover:bg-gray-100 transition text-xs sm:text-sm">
+              Subscribe
+            </button>
+          </form>
+        </div>
+
+        <!-- Important Notice -->
+        <div class="bg-amber-50 border-l-4 border-amber-500 rounded-xl p-4 sm:p-5">
+          <h4 class="text-base sm:text-lg font-bold text-amber-900 mb-2 flex items-center gap-2">
+            <i class="fas fa-exclamation-triangle text-amber-500"></i>
+            Important
+          </h4>
+          <ul class="space-y-1.5 text-xs text-amber-800">
+            <li class="flex items-start gap-2">
+              <i class="fas fa-check-circle text-amber-500 mt-0.5 flex-shrink-0"></i>
+              <span>Always verify with official sources</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fas fa-check-circle text-amber-500 mt-0.5 flex-shrink-0"></i>
+              <span>Requirements may change</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fas fa-check-circle text-amber-500 mt-0.5 flex-shrink-0"></i>
+              <span>Consult immigration experts</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+
+  const searchInput = document.getElementById('searchInput');
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const articlesGrid = document.getElementById('articlesGrid');
+  const loadMoreBtn = document.getElementById('loadMore');
+  const countElement = document.getElementById('count');
+
+  let currentFilter = 'all';
+
+  // Search functionality - based on title words
+  if (searchInput) {
+    searchInput.addEventListener('input', debounce(filterArticles, 300));
+  }
+
+  // Filter pills functionality
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', function() {
+      // Remove active class from all
+      filterPills.forEach(p => {
+        p.classList.remove('filter-active');
+        p.classList.add('bg-gray-100', 'text-gray-700');
+      });
+      
+      // Add active to clicked
+      this.classList.add('filter-active');
+      this.classList.remove('bg-gray-100', 'text-gray-700');
+      
+      currentFilter = this.getAttribute('data-filter');
+      filterArticles();
+    });
+  });
+
+  // Main filter function
+  function filterArticles() {
+    const searchTerm = searchInput?.value.toLowerCase().trim() || '';
+    const articles = articlesGrid?.querySelectorAll('.article-card') || [];
+    let visibleCount = 0;
+
+    articles.forEach(article => {
+      const title = article.getAttribute('data-title') || '';
+      const content = article.getAttribute('data-content') || '';
+      
+      // Check if search term words exist in title
+      const titleWords = title.split(' ');
+      const searchWords = searchTerm.split(' ').filter(w => w.length > 0);
+      
+      let matchesSearch = true;
+      if (searchTerm) {
+        matchesSearch = searchWords.every(searchWord => 
+          titleWords.some(titleWord => titleWord.includes(searchWord)) ||
+          content.includes(searchWord)
+        );
+      }
+
+      // Check filter match (based on title keywords)
+      let matchesFilter = true;
+      if (currentFilter !== 'all') {
+        matchesFilter = title.includes(currentFilter) || 
+                       content.includes(currentFilter);
+      }
+
+      // Show/hide article
+      if (matchesSearch && matchesFilter) {
+        article.style.display = '';
+        article.style.animation = 'scaleIn 0.4s ease-out';
+        visibleCount++;
+      } else {
+        article.style.display = 'none';
+      }
+    });
+
+    // Update count
+    if (countElement) {
+      countElement.textContent = visibleCount;
+    }
+
+    // Show/hide load more
+    if (loadMoreBtn) {
+      loadMoreBtn.style.display = visibleCount > 0 ? 'inline-block' : 'none';
+    }
+  }
+
+  // Load more functionality
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', function() {
+      this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Loading...';
+      this.disabled = true;
+      
+      setTimeout(() => {
+        this.innerHTML = '<i class="fas fa-check-circle mr-2"></i>All Loaded';
+        this.classList.add('opacity-50', 'cursor-not-allowed');
+      }, 1000);
+    });
+  }
+
+  // Debounce helper
+  function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+      const later = () => {
+        clearTimeout(timeout);
+        func(...args);
+      };
+      clearTimeout(timeout);
+      timeout = setTimeout(later, wait);
+    };
+  }
+
+  // Initialize
+  console.log('✅ Filter System Ready - Word-based matching enabled');
+})();
+</script>
+
+{% endblock %}
